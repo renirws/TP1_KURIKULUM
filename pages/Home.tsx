@@ -67,6 +67,7 @@ const Home: React.FC = () => {
       desc: "Unduh dan pasang aplikasi mobile APK resmi di HP Android & iOS. Ringan (< 5MB), cepat, akses offline jadwal guru & siswa.", 
       keywords: "apk smk tanjung priok 1 download unduh pasang aplikasi android hp smartphone pwa web app resmi gratis" 
     },
+    { title: "Jadwal SAS Ganjil TA 2026/2027 (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Jadwal resmi Sumatif Akhir Semester (SAS) Ganjil tanggal 7–11 Desember 2026 Kelas X–XII, 22 Pengawas & 79 Mapel.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 jadwal pengawas kelas mapel ujian" },
     { title: "Jadwal Pelaksanaan TKA - ANBK 2026-2027", category: "Ujian TKA-ANBK Resmi", icon: <Award className="w-6 h-6 text-blue-600" />, link: "/warta#tka-anbk", desc: "Jadwal resmi Pelaksanaan TKA - ANBK TA 2026-2027 (26-29 Okt 2026). Shift I & II, 4 Laboratorium, mata uji, dan daftar Proktor/Teknisi terlampir.", keywords: "jadwal tka anbk 2026 2027 pelaksanaan tes kemampuan akademik ujian shift lab proktor teknisi oktober jakarta utara" },
     { title: "Daftar Siswa Update TKA 26-27 Okt", category: "Ujian TKA 2026", icon: <Layers className="w-6 h-6 text-indigo-600" />, link: "/warta#tka", desc: "Update daftar nama siswa, ruang lab & sesi Tes Kemampuan Akademik (TKA) 26-27 Oktober 2026 (7 lembar dokumen terlampir).", keywords: "tka tes kemampuan akademik 26 27 oktober kelas sesi lab ruang daftar nama siswa" },
     { title: "Formulir Ajuan SK Aktif Mengajar", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-emerald-600" />, link: "/guru#ajuan-sk", desc: "Formulir online resmi ajuan SK Aktif Mengajar TA 2026/2027 untuk sertifikasi & kedinasan. Kompatibel dibuka di smartphone.", keywords: "sk aktif mengajar formulir ajuan sk guru permohonan surat keputusan tunjangan sertifikasi nuptk mobile smartphone hp" },
@@ -970,6 +971,14 @@ const Home: React.FC = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <AnnouncementCard 
+              category="SAS Ganjil 2026/2027 • Terbaru"
+              title="SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027"
+              date="7 - 11 Desember 2026"
+              excerpt="Jadwal resmi pelaksanaan SAS Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 untuk Kelas X, XI, dan XII beserta 22 Pengawas Ruang & 79 Kode Mata Pelajaran."
+              imageUrl="/assets/aistudio/matpel_page-0001_a73e7e1d.jpg"
+              link="/warta#sas-ganjil"
+            />
+            <AnnouncementCard 
               category="TKA - ANBK 2026/2027 • Resmi"
               title="JADWAL PELAKSANAAN TKA - ANBK TAHUN PELAJARAN 2026-2027"
               date="26 - 29 Oktober 2026"
@@ -984,14 +993,6 @@ const Home: React.FC = () => {
               excerpt="Akses & unduh gratis ribuan Buku Teks Siswa SMK (Fase E & F), Buku Panduan Guru, serta Buku Pengayaan resmi dari Kemendikdasmen RI."
               imageUrl="/assets/aistudio/logo_smk_100_px_f1891ed0.jpg"
               link="/warta#katalog-buku"
-            />
-            <AnnouncementCard 
-              category="Tes Akademik • TKA 2026"
-              title="DAFTAR SISWA UPDATE KELAS & SESI TES KEMAMPUAN AKADEMIK (TKA)"
-              date="26 - 27 Oktober 2026"
-              excerpt="Update resmi daftar siswa, kelas, ruang lab & sesi Tes Kemampuan Akademik (TKA) 26-27 Oktober 2026. 7 lembar daftar hadir terlampir (bisa di-zoom)."
-              imageUrl="/tka/page-1.svg"
-              link="/warta#tka"
             />
           </div>
         </div>

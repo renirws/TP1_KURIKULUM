@@ -33,10 +33,21 @@ import {
   Play,
   Pause,
   LayoutGrid,
-  List
+  List,
+  ClipboardList,
+  Upload
 } from 'lucide-react';
 import { tkaAnbkDocument, tkaAnbkSchedule, proktorList, teknisiList } from '../services/tkaAnbkScheduleData';
 import { tkaSlides, tkaStudents, tkaSummaryStats, TKA_PDF_DOCUMENT_URL, TKA_SCHEDULE_IMAGE_URL } from '../services/tkaData';
+import {
+  SAS_CLASSES,
+  sasAttachments,
+  sasDaySchedules,
+  sasPengawasList,
+  sasMapelList,
+  getSasMapelName,
+  getSasPengawasName
+} from '../services/sasGanjilData';
 
 const News: React.FC = () => {
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
@@ -66,11 +77,24 @@ const News: React.FC = () => {
   const [tkaView, setTkaView] = useState<'cards' | 'table'>('cards');
   const [tkaInSliderZoom, setTkaInSliderZoom] = useState(1);
 
+  // SAS Ganjil TA 2026/2027 (7 - 11 Desember 2026) State
+  const [sasActiveTab, setSasActiveTab] = useState<'dokumen' | 'jadwal' | 'kode'>('dokumen');
+  const [sasSelectedSlide, setSasSelectedSlide] = useState<number>(0);
+  const [sasInSliderZoom, setSasInSliderZoom] = useState<number>(1);
+  const [sasSelectedDay, setSasSelectedDay] = useState<string>('senin');
+  const [sasSelectedClass, setSasSelectedClass] = useState<string>('X-DKV-1');
+  const [sasKodeQuery, setSasKodeQuery] = useState<string>('');
+
   // Auto-synchronize tab with browser URL hash for instant deep linking
   React.useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
-      if (hash === '#tka' || hash === '#tka-peserta' || hash === '#tka-search') {
+      if (hash === '#sas-ganjil' || hash === '#sas-jadwal') {
+        if (hash === '#sas-jadwal') setSasActiveTab('jadwal');
+        setTimeout(() => {
+          document.getElementById('sas-ganjil')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else if (hash === '#tka' || hash === '#tka-peserta' || hash === '#tka-search') {
         setAnbkActiveTab('peserta');
         setTimeout(() => {
           const el = document.getElementById('tka-peserta') || document.getElementById('tab-peserta-content');
@@ -212,10 +236,56 @@ const News: React.FC = () => {
     }
   };
 
+  const filteredSasPengawas = useMemo(() => {
+    const q = sasKodeQuery.toLowerCase().trim();
+    if (!q) return sasPengawasList;
+    return sasPengawasList.filter(
+      (p) => p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)
+    );
+  }, [sasKodeQuery]);
+
+  const filteredSasMapel = useMemo(() => {
+    const q = sasKodeQuery.toLowerCase().trim();
+    if (!q) return sasMapelList;
+    return sasMapelList.filter(
+      (m) => m.code.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)
+    );
+  }, [sasKodeQuery]);
+
+  const activeSasDayData = useMemo(() => {
+    return sasDaySchedules.find((d) => d.id === sasSelectedDay) || sasDaySchedules[0];
+  }, [sasSelectedDay]);
+
   // Senior SEO JSON-LD Structured Data
   const newsSeoSchema = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Event",
+        "name": "Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027",
+        "description": "Informasi dan jadwal resmi pelaksanaan Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 SMK Tanjung Priok 1 Jakarta Utara tanggal 7 s.d 11 Desember 2026 untuk Kelas X, XI, dan XII beserta daftar 22 pengawas ruang dan 79 kode mata pelajaran.",
+        "startDate": "2026-12-07T07:00:00+07:00",
+        "endDate": "2026-12-11T11:30:00+07:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Ruang Kelas X - XII SMK Tanjung Priok 1",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Mangga No.3, Lagoa, Koja",
+            "addressLocality": "Jakarta Utara",
+            "addressRegion": "DKI Jakarta",
+            "postalCode": "14270",
+            "addressCountry": "ID"
+          }
+        },
+        "organizer": {
+          "@type": "School",
+          "name": "SMK TANJUNG PRIOK 1",
+          "url": "https://tp1kurikulum.my.id"
+        }
+      },
       {
         "@type": "Event",
         "name": "Pelaksanaan TKA - ANBK Tahun Pelajaran 2026-2027 & Jadwal Peserta Siswa",
@@ -260,28 +330,28 @@ const News: React.FC = () => {
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Jadwal TKA - ANBK 2026-2027 & Jadwal Peserta",
-            "item": "https://tp1kurikulum.my.id/warta#tka-anbk"
+            "name": "Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027",
+            "item": "https://tp1kurikulum.my.id/warta#sas-ganjil"
           }
         ]
       },
       {
         "@type": "WebApplication",
-        "name": "APK Kurikulum & Jadwal TKA ANBK SMK Tanjung Priok 1",
+        "name": "APK Kurikulum, Jadwal SAS Ganjil & TKA ANBK SMK Tanjung Priok 1",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All Mobile and Desktop",
         "url": "https://tp1kurikulum.my.id/warta",
-        "description": "Aplikasi Web Mobile untuk cek jadwal ujian TKA - ANBK 2026-2027, nomor peserta siswa, pembagian sesi, dan unduh dokumen resmi kurikulum."
+        "description": "Aplikasi Web Mobile untuk cek jadwal Sumatif Akhir Semester (SAS) Ganjil 7-11 Desember 2026, jadwal TKA - ANBK 2026-2027, daftar pengawas, nomor peserta siswa, dan unduh dokumen resmi kurikulum."
       }
     ]
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 py-8 md:py-12">
+    <main className="min-h-screen bg-gray-50 py-8 md:py-12 overflow-x-hidden">
       <SEO 
-        title="Jadwal TKA - ANBK 2026-2027 & Jadwal Peserta Siswa (104 Murid) | SMK TANJUNG PRIOK 1"
-        description="Jadwal resmi Pelaksanaan TKA - ANBK Tahun Pelajaran 2026-2027 & Jadwal Peserta 104 Siswa SMK Tanjung Priok 1 Jakarta Utara (26-29 Oktober 2026). Rincian 4 Lab, Shift 1 & 2, ID Server, Proktor, Teknisi, dan download berkas PDF asli."
-        keywords="Jadwal TKA ANBK 2026 2027, Pelaksanaan TKA ANBK SMK Tanjung Priok 1, Jadwal Peserta TKA ANBK, Daftar Siswa TKA 26 27 Oktober 2026, Download Jadwal TKA ANBK PDF, APK Kurikulum SMK Tanjung Priok 1, Proktor Teknisi TKA ANBK, Shift TKA SMK, Warta Kurikulum Merdeka"
+        title="Jadwal SAS Ganjil 7-11 Desember 2026 & TKA - ANBK TA 2026/2027 | SMK TANJUNG PRIOK 1"
+        description="Informasi & jadwal resmi Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 (Kelas X-XII, 22 Pengawas, 79 Mapel) serta Jadwal TKA - ANBK SMK Tanjung Priok 1 Jakarta Utara. Responsif & kompatibel smartphone."
+        keywords="Sumatif Akhir Semester Ganjil 2026, Jadwal SAS Ganjil SMK Tanjung Priok 1, SAS 7 11 Desember 2026, Jadwal Pengawas SAS 2026 2027, Jadwal TKA ANBK 2026 2027, Warta Berita SMK Tanjung Priok 1, APK Kurikulum SMK Tanjung Priok 1"
         canonical="https://tp1kurikulum.my.id/warta"
         schemaMarkup={newsSeoSchema}
       />
@@ -305,31 +375,557 @@ const News: React.FC = () => {
                 <span>Pilih Warta:</span>
               </span>
               <a 
+                href="#sas-ganjil" 
+                className="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:from-amber-600 hover:to-orange-700 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
+              >
+                <span>📝 SAS Ganjil TA 2026/2027 (7–11 Des)</span>
+              </a>
+              <a 
                 href="#tka-anbk" 
-                className="bg-blue-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-blue-700 transition flex items-center gap-1.5 cursor-pointer"
+                className="bg-blue-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-blue-700 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>📅 Jadwal TKA - ANBK TA 2026-2027 (26-29 Okt)</span>
               </a>
               <a 
                 href="#tka" 
-                className="bg-indigo-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-indigo-700 transition flex items-center gap-1.5 cursor-pointer"
+                className="bg-indigo-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-indigo-700 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>💻 Daftar Siswa, Lab &amp; Sesi TKA (7 Lembar)</span>
               </a>
               <a 
                 href="#katalog-buku" 
-                className="bg-teal-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-teal-700 transition flex items-center gap-1.5 cursor-pointer"
+                className="bg-teal-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:bg-teal-700 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>📚 Akses Katalog Buku Kemendikdasmen</span>
               </a>
               <a 
                 href="#ukk" 
-                className="bg-white text-slate-700 border border-slate-200 font-bold px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition flex items-center gap-1.5 cursor-pointer"
+                className="bg-white text-slate-700 border border-slate-200 font-bold px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>⚙️ UKK Mandiri</span>
               </a>
             </div>
           </header>
+
+          {/* =========================================================================
+              FEATURED SECTION 0: SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027 (7 - 11 DESEMBER 2026)
+             ========================================================================= */}
+          <article id="sas-ganjil" className="bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border border-amber-200/80 scroll-mt-24">
+            <header className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#9a3412] p-6 md:p-12 text-white relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none hidden sm:block">
+                <ClipboardList className="w-80 h-80 text-white" />
+              </div>
+              <div className="relative z-10 space-y-4">
+                <div className="flex flex-wrap items-center gap-2 md:gap-3">
+                  <span className="bg-amber-400 text-slate-950 font-black px-3.5 py-1 rounded-full text-[11px] md:text-xs uppercase tracking-widest shadow-md flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 fill-current" />
+                    <span>INFO TERBARU • SAS GANJIL TA 2026/2027</span>
+                  </span>
+                  <span className="bg-emerald-500/20 backdrop-blur-md text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>7 – 11 DESEMBER 2026</span>
+                  </span>
+                  <span className="bg-white/15 backdrop-blur-md text-amber-100 border border-white/20 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-amber-300" />
+                    <span>KELAS X, XI &amp; XII (13 KELAS)</span>
+                  </span>
+                </div>
+
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+                  SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027
+                </h1>
+
+                <p className="text-amber-50/90 leading-relaxed text-sm md:text-base lg:text-lg max-w-3xl font-medium">
+                  Pelaksanaan <strong>Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027</strong> SMK Tanjung Priok 1 Jakarta Utara diselenggarakan pada hari <strong>Senin s.d. Jumat, tanggal 7 – 11 Desember 2026</strong> untuk seluruh peserta didik Kelas X, XI, dan XII beserta <strong>22 Guru Pengawas Ruang</strong> dan <strong>79 Mata Pelajaran Diujikan</strong>.
+                </p>
+
+                <div className="pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSasActiveTab('dokumen');
+                      setSasSelectedSlide(0);
+                      handleZoom(sasAttachments[0].imageUrl);
+                    }}
+                    className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                    <span>ZOOM JADWAL SAS (HAL. 1)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSasActiveTab('dokumen');
+                      setSasSelectedSlide(1);
+                      handleZoom(sasAttachments[1].imageUrl);
+                    }}
+                    className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
+                  >
+                    <Users className="w-4 h-4" />
+                    <span>ZOOM KODE PENGAWAS &amp; MAPEL (HAL. 2)</span>
+                  </button>
+
+                  <Link
+                    to="/berkas#unggah-berkas"
+                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold px-4 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider backdrop-blur-md transition-all active:scale-95 touch-manipulation"
+                  >
+                    <Upload className="w-4 h-4 text-amber-300" />
+                    <span>UNGGAH SOAL &amp; LEGER</span>
+                  </Link>
+                </div>
+              </div>
+            </header>
+
+            <div className="p-4 sm:p-6 md:p-10 lg:p-12 space-y-8">
+              {/* 4 Summary Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="bg-amber-50/80 border border-amber-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-3 shadow-md shadow-amber-500/20">
+                      <Calendar className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 block">Tanggal Pelaksanaan</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">7 – 11 Des 2026</h4>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Senin s.d. Jumat (5 hari penuh ujian semester ganjil untuk seluruh kelas).
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-amber-200/60 text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
+                    <span>Hari 1 – Hari 5</span>
+                  </div>
+                </div>
+
+                <div className="bg-indigo-50/80 border border-indigo-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-md shadow-indigo-500/20">
+                      <Clock className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-700 block">Jam Ujian Harian</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">07.00 – 12.00 WIB</h4>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Jam 1 (07.00–08.30), Jam 2 (08.40–10.00), Istirahat 15 mnt, Jam 3 (10.15/10.30).
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-indigo-200/60 text-[11px] font-bold text-indigo-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>3 Sesi Aktif / Hari</span>
+                  </div>
+                </div>
+
+                <div className="bg-blue-50/80 border border-blue-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-md shadow-blue-500/20">
+                      <GraduationCap className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 block">Kelas Peserta</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">13 Rombel (X–XII)</h4>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Program Keahlian DKV, Pemesinan Kapal (MK), Otomotif (MO), dan Logistik (TL).
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-blue-200/60 text-[11px] font-bold text-blue-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Kelas X, XI &amp; XII</span>
+                  </div>
+                </div>
+
+                <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
+                      <UserCheck className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">Pengawas &amp; Mapel</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">22 Guru &amp; 79 Mapel</h4>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Kode Pengawas (01–22) dan Daftar Kode Mata Pelajaran (01–79) terlampir resmi.
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-emerald-200/60 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Lampiran 2 Halaman</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Navigation Tabs inside SAS Ganjil */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => setSasActiveTab('dokumen')}
+                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
+                    sasActiveTab === 'dokumen'
+                      ? 'border-amber-500 text-amber-700 bg-amber-50/60 rounded-t-xl'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  🖼️ Lampiran Jadwal Resmi (2 Hal.)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSasActiveTab('jadwal')}
+                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
+                    sasActiveTab === 'jadwal'
+                      ? 'border-indigo-600 text-indigo-700 bg-indigo-50/60 rounded-t-xl'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  📱 Cek Jadwal Per Kelas (HP)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSasActiveTab('kode')}
+                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
+                    sasActiveTab === 'kode'
+                      ? 'border-emerald-600 text-emerald-700 bg-emerald-50/60 rounded-t-xl'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  🔎 Cari Kode Pengawas &amp; Mapel
+                </button>
+              </div>
+
+              {/* TAB 1: OFFICIAL ATTACHED IMAGES (2 PAGES) */}
+              {sasActiveTab === 'dokumen' && (
+                <div className="space-y-6">
+                  {/* Slide Selector + Actions */}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-slate-900 text-white rounded-2xl border border-slate-800">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                          {sasAttachments[sasSelectedSlide].pageLabel}
+                        </span>
+                        <span className="bg-indigo-500/20 text-indigo-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-indigo-400/30">
+                          Lampiran Resmi SAS Ganjil
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                        {sasAttachments[sasSelectedSlide].title}
+                      </h3>
+                      <p className="text-xs text-slate-300 font-medium">
+                        {sasAttachments[sasSelectedSlide].subtitle}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleZoom(sasAttachments[sasSelectedSlide].imageUrl)}
+                        className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>Zoom</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handlePrintImage(sasAttachments[sasSelectedSlide].imageUrl, sasAttachments[sasSelectedSlide].title)}
+                        className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
+                      >
+                        <Printer className="w-3.5 h-3.5" />
+                        <span>Cetak</span>
+                      </button>
+
+                      <a
+                        href={sasAttachments[sasSelectedSlide].imageUrl}
+                        download={sasAttachments[sasSelectedSlide].downloadName}
+                        className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 cursor-pointer touch-manipulation"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Unduh</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Quick Switcher Buttons for Both Pages */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {sasAttachments.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setSasSelectedSlide(idx);
+                          setSasInSliderZoom(1);
+                        }}
+                        className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer touch-manipulation ${
+                          sasSelectedSlide === idx
+                            ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-400/30 shadow-sm'
+                            : 'bg-slate-50 border-slate-200 hover:border-amber-300 hover:bg-amber-50/40'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${
+                            sasSelectedSlide === idx ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'
+                          }`}>
+                            {item.pageLabel}
+                          </span>
+                          <p className="text-xs sm:text-sm font-black text-slate-900 mt-1.5 leading-snug">
+                            {item.title}
+                          </p>
+                        </div>
+                        <ChevronRight className={`w-5 h-5 shrink-0 ${sasSelectedSlide === idx ? 'text-amber-600' : 'text-slate-400'}`} />
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Inline Zoom Bar */}
+                  <div className="flex flex-wrap items-center justify-between text-xs bg-slate-100 p-2.5 rounded-xl border border-slate-200 text-slate-700 gap-2">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <span className="text-slate-500">Kontrol Zoom:</span>
+                      <button
+                        type="button"
+                        onClick={() => setSasInSliderZoom((prev) => Math.max(0.7, prev - 0.2))}
+                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
+                      >
+                        - Zoom
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSasInSliderZoom(1)}
+                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
+                      >
+                        {Math.round(sasInSliderZoom * 100)}% (Reset)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSasInSliderZoom((prev) => Math.min(2.4, prev + 0.2))}
+                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
+                      >
+                        + Zoom
+                      </button>
+                    </div>
+                    <div className="text-[11px] text-slate-500 font-medium">
+                      💡 Ketuk 2x pada gambar atau klik tombol &quot;Zoom&quot; untuk melihat lebih jelas di HP
+                    </div>
+                  </div>
+
+                  {/* Image Preview Stage */}
+                  <div
+                    className="relative bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-800 select-none"
+                    onDoubleClick={() => setSasInSliderZoom((prev) => (prev === 1 ? 1.8 : 1))}
+                  >
+                    <div className="min-h-[280px] sm:min-h-[420px] max-h-[82vh] overflow-auto flex items-center justify-center p-2 sm:p-5 bg-slate-900/90 cursor-grab active:cursor-grabbing">
+                      <img
+                        src={sasAttachments[sasSelectedSlide].imageUrl}
+                        alt={sasAttachments[sasSelectedSlide].title}
+                        style={{ transform: `scale(${sasInSliderZoom})`, transformOrigin: 'top center' }}
+                        className="w-full max-w-5xl h-auto object-contain transition-transform duration-200 shadow-2xl rounded-lg bg-white"
+                        loading="eager"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSasSelectedSlide((prev) => (prev === 0 ? sasAttachments.length - 1 : prev - 1));
+                        setSasInSliderZoom(1);
+                      }}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-amber-500 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/10"
+                      aria-label="Lampiran Sebelumnya"
+                    >
+                      <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSasSelectedSlide((prev) => (prev === sasAttachments.length - 1 ? 0 : prev + 1));
+                        setSasInSliderZoom(1);
+                      }}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-amber-500 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/10"
+                      aria-label="Lampiran Selanjutnya"
+                    >
+                      <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: MOBILE-FIRST INTERACTIVE SCHEDULE BY CLASS & DAY */}
+              {sasActiveTab === 'jadwal' && (
+                <div className="space-y-6">
+                  {/* Filter Day & Class */}
+                  <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
+                    <div>
+                      <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 block mb-2">
+                        1. Pilih Hari Pelaksanaan (7 – 11 Desember 2026)
+                      </span>
+                      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                        {sasDaySchedules.map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => setSasSelectedDay(d.id)}
+                            className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all shrink-0 cursor-pointer touch-manipulation border ${
+                              sasSelectedDay === d.id
+                                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
+                                : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'
+                            }`}
+                          >
+                            {d.hari} ({d.tanggal.slice(0, 5)})
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 block mb-2">
+                        2. Pilih Kelas Peserta
+                      </span>
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                        {SAS_CLASSES.map((kelas) => (
+                          <button
+                            key={kelas}
+                            type="button"
+                            onClick={() => setSasSelectedClass(kelas)}
+                            className={`px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all shrink-0 cursor-pointer touch-manipulation border ${
+                              sasSelectedClass === kelas
+                                ? 'bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20'
+                                : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
+                            }`}
+                          >
+                            {kelas}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Selected Class Daily Cards */}
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                      <h3 className="text-base sm:text-lg font-black text-slate-900">
+                        Jadwal {sasSelectedClass} • {activeSasDayData.hari}, {activeSasDayData.tanggal}
+                      </h3>
+                      <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                        Istirahat: {activeSasDayData.istirahat}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {activeSasDayData.slots.map((slot) => {
+                        const entry = slot.entries.find((e) => e.kelas === sasSelectedClass);
+                        const hasExam = entry && entry.mapelCode !== '-';
+                        const mapelName = entry ? getSasMapelName(entry.mapelCode) : '-';
+                        const pengawasName = entry ? getSasPengawasName(entry.pengawasCode) : '-';
+
+                        return (
+                          <div
+                            key={slot.jam}
+                            className={`p-5 rounded-2xl border transition-all ${
+                              hasExam
+                                ? 'bg-white border-indigo-200 shadow-sm'
+                                : 'bg-slate-50 border-slate-200 opacity-75'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                              <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase ${
+                                hasExam ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'
+                              }`}>
+                                Jam Ke-{slot.jam}
+                              </span>
+                              <span className="text-xs font-bold text-slate-500 flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                                {slot.waktu} WIB
+                              </span>
+                            </div>
+
+                            {hasExam ? (
+                              <div className="space-y-3">
+                                <div>
+                                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 block">
+                                    Mata Pelajaran (Kode {entry.mapelCode})
+                                  </span>
+                                  <h4 className="text-sm sm:text-base font-black text-slate-900 mt-0.5 leading-snug">
+                                    {mapelName}
+                                  </h4>
+                                </div>
+                                <div className="pt-2.5 border-t border-slate-100">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                                    Pengawas Ruang (Kode {entry.pengawasCode})
+                                  </span>
+                                  <p className="text-xs sm:text-sm font-bold text-indigo-700 mt-0.5">
+                                    {pengawasName}
+                                  </p>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="py-4 text-center text-xs font-bold text-slate-400">
+                                Tidak ada jadwal ujian pada jam ini
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 3: SEARCH 22 PENGAWAS & 79 MAPEL CODES */}
+              {sasActiveTab === 'kode' && (
+                <div className="space-y-6">
+                  <div className="relative">
+                    <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="search"
+                      value={sasKodeQuery}
+                      onChange={(e) => setSasKodeQuery(e.target.value)}
+                      placeholder="Cari nama guru pengawas, mata pelajaran, atau kode (mis: 03, Matematika, M. Arif)..."
+                      className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-medium"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* 22 Pengawas */}
+                    <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-black text-slate-900 text-sm uppercase tracking-wider">
+                          Daftar Pengawas Ruang ({filteredSasPengawas.length}/22)
+                        </h4>
+                        <span className="text-[10px] font-black bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">
+                          Kode 01–22
+                        </span>
+                      </div>
+                      <div className="max-h-80 overflow-y-auto space-y-1.5 pr-1">
+                        {filteredSasPengawas.map((p) => (
+                          <div key={p.code} className="bg-white px-3 py-2 rounded-xl border border-slate-100 flex items-center gap-3 text-xs">
+                            <span className="font-mono font-black bg-indigo-600 text-white px-2 py-0.5 rounded-md shrink-0">
+                              {p.code}
+                            </span>
+                            <span className="font-bold text-slate-800">{p.name}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 79 Mapel */}
+                    <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-black text-slate-900 text-sm uppercase tracking-wider">
+                          Daftar Kode Mata Pelajaran ({filteredSasMapel.length}/79)
+                        </h4>
+                        <span className="text-[10px] font-black bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+                          Kode 01–79
+                        </span>
+                      </div>
+                      <div className="max-h-80 overflow-y-auto space-y-1.5 pr-1">
+                        {filteredSasMapel.map((m) => (
+                          <div key={m.code} className="bg-white px-3 py-2 rounded-xl border border-slate-100 flex items-center gap-3 text-xs">
+                            <span className="font-mono font-black bg-amber-500 text-white px-2 py-0.5 rounded-md shrink-0">
+                              {m.code}
+                            </span>
+                            <span className="font-bold text-slate-800">{m.name}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
 
           {/* =========================================================================
               FEATURED SECTION 1: PELAKSANAAN TKA - ANBK TAHUN PELAJARAN 2026-2027 (JADWAL RESMI)
