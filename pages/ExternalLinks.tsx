@@ -175,14 +175,27 @@ const ExternalLinks: React.FC = () => {
       actionText: "Akses SIM PKL"
     },
     {
+      id: "spmb-2027-2028",
+      title: "Seleksi Penerimaan Murid Baru (SPMB) 2027/2028",
+      description: "Pendaftaran Seleksi Penerimaan Murid Baru (SPMB) SMK Tanjung Priok 1 Tahun Pelajaran 2027/2028 Gelombang 1 dibuka tanggal 1 Desember 2026 s/d 28 Februari 2028 secara online di https://smktanjungpriok1.sch.id.",
+      url: "https://smktanjungpriok1.sch.id",
+      icon: <GraduationCap className="w-8 h-8" />,
+      color: "from-yellow-500 via-amber-500 to-orange-600",
+      category: "siswa",
+      tag: "SPMB 2027/2028",
+      featured: true,
+      officialBadge: "Gelombang 1",
+      actionText: "Daftar Online SPMB"
+    },
+    {
       id: "tes-spmb",
-      title: "Tes Minat Bakat SPMB 2026/2027",
-      description: "Uji instrumen peminatan dan tes bakat bagi calon peserta didik baru SMK Tanjung Priok 1 sebagai tahapan seleksi penerimaan murid baru (SPMB).",
+      title: "Tes Minat Bakat SPMB 2027/2028",
+      description: "Uji instrumen peminatan dan tes bakat bagi calon peserta didik baru SMK Tanjung Priok 1 sebagai tahapan Seleksi Penerimaan Murid Baru (SPMB) 2027/2028 Gelombang 1 (1 Desember 2026 s/d 28 Februari 2028).",
       url: "https://tesminatbakatsmktp01.netlify.app/",
       icon: <ExternalLink className="w-8 h-8" />,
       color: "from-amber-500 to-orange-600",
       category: "ujian",
-      tag: "SPMB 2026",
+      tag: "SPMB 2027/2028",
       officialBadge: "Seleksi Murid Baru",
       actionText: "Mulai Tes Minat Bakat"
     },

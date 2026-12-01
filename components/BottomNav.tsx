@@ -199,18 +199,23 @@ export const BottomNav: React.FC = () => {
                   </div>
                 </div>
 
-                {/* External PPDB Shortcut */}
+                {/* External SPMB Shortcut */}
                 <a
-                  href="https://smktanjungpriok1.sch.id/ppdb"
+                  href="https://smktanjungpriok1.sch.id"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-4 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-slate-900 rounded-2xl font-black text-xs uppercase tracking-wider transition-all shadow-sm"
+                  className="flex items-center justify-between p-4 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-slate-900 rounded-2xl font-black text-xs uppercase tracking-wider transition-all shadow-sm touch-manipulation"
                 >
-                  <span className="flex items-center space-x-2">
-                    <span>🚩</span>
-                    <span>Pendaftaran PPDB 2026/2027</span>
-                  </span>
-                  <ExternalLink className="w-4 h-4" />
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <span className="shrink-0">🚩</span>
+                    <div className="min-w-0">
+                      <span className="block truncate">SPMB 2027/2028 • Gelombang 1</span>
+                      <span className="block text-[10px] font-bold text-slate-800 normal-case tracking-normal truncate">
+                        1 Des 2026 s/d 28 Feb 2028 (Online)
+                      </span>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 shrink-0 ml-2" />
                 </a>
 
               </div>

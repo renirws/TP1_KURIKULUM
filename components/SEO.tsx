@@ -12,7 +12,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title = "Sistem Informasi Kurikulum SMK TANJUNG PRIOK 1 | Portal Akademik & Jadwal KBM",
   description = "Pusat Informasi Kurikulum SMK TANJUNG PRIOK 1. Akses jadwal pelajaran, kalender akademik, bimbingan PKL Prakerin, sertifikasi LSP-P1 BNSP, modul generator PPM, serta layanan akademik siswa resmi.",
-  keywords = "SMK Tanjung Priok 1, Kurikulum SMK, Portal Siswa SMK Tanjung Priok 1, Jadwal Pelajaran SMK, LSP SMK Tanjung Priok 1, Modul Generator PPM, UKK 2026, USBK 2026, SPMB 2026, SMK Jakarta Utara, Pendidikan Vokasi",
+  keywords = "SMK Tanjung Priok 1, Kurikulum SMK, Portal Siswa SMK Tanjung Priok 1, Jadwal Pelajaran SMK, LSP SMK Tanjung Priok 1, Modul Generator PPM, UKK 2026, USBK 2026, SPMB 2027/2028, Seleksi Penerimaan Murid Baru 2027, SMK Jakarta Utara, Pendidikan Vokasi",
   canonical = "https://tp1kurikulum.my.id/",
   ogImage = "https://tp1kurikulum.my.id/og-image.jpg",
   schemaMarkup

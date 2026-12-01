@@ -376,8 +376,8 @@ const AcademicCalendar: React.FC = () => {
           "description": "Kalender Pendidikan Resmi SMK Tanjung Priok 1 Jakarta Utara Tahun Ajaran 2026/2027 Kurikulum Merdeka Terakreditasi A.",
           "offers": {
             "@type": "Offer",
-            "name": "Pendaftaran Siswa Baru (PPDB)",
-            "url": "https://smktanjungpriok1.sch.id/ppdb"
+            "name": "Seleksi Penerimaan Murid Baru (SPMB) 2027/2028 Gelombang 1 (1 Desember 2026 s/d 28 Februari 2028)",
+            "url": "https://smktanjungpriok1.sch.id"
           }
         })}
       </script>

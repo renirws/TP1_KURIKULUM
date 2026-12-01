@@ -76,7 +76,7 @@ const Home: React.FC = () => {
     { title: "LSP-P1 Lisensi BNSP", category: "Sertifikasi Profesi", icon: <ShieldCheck className="w-6 h-6 text-amber-600" />, link: "https://lspsmktanjungpriok1.netlify.app/", desc: "Uji kompetensi keahlian bersertifikat Garuda Emas BNSP untuk jaminan daya saing tinggi di industri.", keywords: "lsp bnsp sertifikasi profesi kompetensi garuda emas ujian lisensi nasional" },
     { title: "Modul Generator PPM Guru", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-purple-600" />, link: "https://sites.google.com/view/modulgeneratesmktp1/moodul-generator", desc: "Akses dan generate modul ajar interaktif sesuai standar pemodelan pembelajaran bagi guru vokasi.", keywords: "modul generator ppm guru ajar mengajar administrasi perangkat mengajar rpp" },
     { title: "Bimbingan & Jurnal PKL Prakerin", category: "Kemitraan Industri", icon: <Compass className="w-6 h-6 text-cyan-600" />, link: "/prakerin", desc: "Panduan penyusunan laporan, jadwal bimbingan, dan info magang di PT Dok Kodja Bahari & Astra.", keywords: "pkl prakerin magang industri dok kodja bahari astra jurnal laporan lisan bimbingan" },
-    { title: "Pendaftaran Siswa Baru (SPMB 2026)", category: "PPDB Online", icon: <GraduationCap className="w-6 h-6 text-red-600" />, link: "https://smktanjungpriok1.sch.id/ppdb", desc: "Daftar online sekarang di portal resmi dan ikuti rangkaian tes minat bakat calon murid baru.", keywords: "ppdb spmb daftar baru siswa 2026 tes minat bakat online masuk pendaftaran seleksi" },
+    { title: "Pendaftaran Siswa Baru (SPMB 2027/2028)", category: "SPMB Online", icon: <GraduationCap className="w-6 h-6 text-red-600" />, link: "https://smktanjungpriok1.sch.id", desc: "Gelombang 1: 1 Desember 2026 s/d 28 Februari 2028 secara online di smktanjungpriok1.sch.id dan ikuti tes minat bakat.", keywords: "ppdb spmb daftar baru siswa 2027 2028 gelombang 1 desember februari tes minat bakat online masuk pendaftaran seleksi" },
     { title: "Portfolio Teaching Factory (PriokArt)", category: "Unit Produksi", icon: <Tv className="w-6 h-6 text-pink-600" />, link: "https://www.priokart.my.id", desc: "Eksplorasi karya desain grafis, fotografi industri, dan videografi komersial karya siswa DKV.", keywords: "priokart tefa teaching factory dkv multimedia desain grafis foto video produksi" }
   ];
 
@@ -108,8 +108,8 @@ const Home: React.FC = () => {
       answer: "Setiap siswa SMK Tanjung Priok 1 diuji langsung melalui Lembaga Sertifikasi Profesi Pihak Pertama (LSP-P1) berlisensi BNSP. Kelulusan siswa diakui secara nasional dengan diperolehnya Sertifikat Garuda Emas yang menjamin daya saing tinggi di pasar kerja internasional."
     },
     {
-      question: "Bagaimana alur pendaftaran siswa baru (SPMB) tahun pelajaran 2026/2027?",
-      answer: "Pendaftaran dapat diakses secara online melalui portal resmi smktanjungpriok1.sch.id/ppdb. Calon siswa diwajibkan mengikuti rangkaian Tes Minat Bakat online di tautan resmi kami untuk penyesuaian profil kompetensi jurusan pilihan."
+      question: "Bagaimana alur pendaftaran siswa baru (SPMB) tahun pelajaran 2027/2028?",
+      answer: "Seleksi Penerimaan Murid Baru (SPMB) 2027/2028 Gelombang 1 dibuka mulai 1 Desember 2026 s/d 28 Februari 2028 secara online melalui portal resmi https://smktanjungpriok1.sch.id. Calon siswa juga diwajibkan mengikuti rangkaian Tes Minat Bakat online di tautan resmi kami untuk penyesuaian profil kompetensi jurusan pilihan."
     },
     {
       question: "Bagaimana cara Dewan Guru mengajukan permohonan SK Aktif Mengajar secara online lewat smartphone?",
@@ -178,7 +178,7 @@ const Home: React.FC = () => {
       <SEO 
         title="APK Kurikulum & Portal Akademik SMK TANJUNG PRIOK 1 | Download Web App Mobile"
         description="Download dan pasang APK Resmi Sistem Informasi Kurikulum SMK TANJUNG PRIOK 1 Jakarta Utara. Akses cepat Jadwal Mengajar Guru 29 Lembar, Pelaksanaan TKA-ANBK 2026/2027, Form SK Guru, dan Buku Kemendikdasmen."
-        keywords="APK SMK Tanjung Priok 1, Download APK Kurikulum SMK Tanjung Priok 1, Aplikasi SMK Tanjung Priok 1, APK Kurikulum TP1, Jadwal Mengajar Guru 2026 2027, Jadwal Revisi Guru TP1, Jadwal TKA ANBK 2026 2027, Pelaksanaan TKA ANBK SMK Tanjung Priok 1, Daftar Siswa TKA 26 27 Oktober 2026, Formulir Ajuan SK Aktif Mengajar, SK Aktif Mengajar Guru, Ruang Guru SMK Tanjung Priok 1, Kurikulum Merdeka SMK, Katalog Buku Kemendikdasmen, Jadwal Pelajaran SMK, LSP SMK Tanjung Priok 1, Modul Generator PPM, UKK 2026, USBK 2026, SPMB 2026, SMK Jakarta Utara, Pendidikan Vokasi"
+        keywords="APK SMK Tanjung Priok 1, Download APK Kurikulum SMK Tanjung Priok 1, Aplikasi SMK Tanjung Priok 1, APK Kurikulum TP1, Jadwal Mengajar Guru 2026 2027, Jadwal Revisi Guru TP1, Jadwal TKA ANBK 2026 2027, Pelaksanaan TKA ANBK SMK Tanjung Priok 1, Daftar Siswa TKA 26 27 Oktober 2026, Formulir Ajuan SK Aktif Mengajar, SK Aktif Mengajar Guru, Ruang Guru SMK Tanjung Priok 1, Kurikulum Merdeka SMK, Katalog Buku Kemendikdasmen, Jadwal Pelajaran SMK, LSP SMK Tanjung Priok 1, Modul Generator PPM, UKK 2026, USBK 2026, SPMB 2027/2028, Seleksi Penerimaan Murid Baru 2027, SMK Jakarta Utara, Pendidikan Vokasi"
         schemaMarkup={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
@@ -301,20 +301,32 @@ const Home: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
                 <div className="absolute top-0 right-0 bg-yellow-400 text-slate-900 px-4 py-1 rounded-bl-2xl font-black text-[10px] tracking-widest uppercase shadow">
-                  SPMB 2026/2027
+                  SPMB 2027/2028
                 </div>
 
                 <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-blue-500/20 text-blue-400 rounded-2xl">
+                  <div className="p-3 bg-blue-500/20 text-blue-400 rounded-2xl shrink-0">
                     <GraduationCap className="w-6 h-6" />
                   </div>
-                  <div>
-                    <h3 className="font-black text-lg">Pendaftaran Siswa Baru</h3>
+                  <div className="min-w-0">
+                    <h3 className="font-black text-lg leading-tight">Seleksi Penerimaan Murid Baru</h3>
                     <p className="text-xs text-slate-400">Pendidikan vokasi terakreditasi A industri</p>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-2">
+                <div className="bg-yellow-400/10 border border-yellow-400/30 rounded-2xl p-3.5 space-y-1">
+                  <span className="inline-block bg-yellow-400 text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                    Gelombang 1
+                  </span>
+                  <p className="text-xs sm:text-sm font-black text-yellow-300 leading-snug pt-0.5">
+                    1 Desember 2026 s/d 28 Februari 2028
+                  </p>
+                  <p className="text-[11px] text-slate-300 font-medium">
+                    Pendaftaran secara online di <span className="text-white font-bold underline decoration-yellow-400/60">smktanjungpriok1.sch.id</span>
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-1">
                   <div className="flex items-center space-x-3 text-sm text-slate-300">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>Lulusan tersalurkan langsung ke BUMN & Swasta</span>
@@ -331,22 +343,22 @@ const Home: React.FC = () => {
 
                 <div className="pt-4 border-t border-white/5 space-y-3">
                   <a 
-                    href="https://smktanjungpriok1.sch.id/ppdb" 
+                    href="https://smktanjungpriok1.sch.id" 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition cursor-pointer shadow-md"
+                    className="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 py-3.5 px-4 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition cursor-pointer shadow-md touch-manipulation"
                   >
-                    <span>Daftar Online di PPDB Resmi</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Daftar Online di smktanjungpriok1.sch.id</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                   <a 
                     href="https://tesminatbakatsmktp01.netlify.app/" 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="w-full bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition cursor-pointer"
+                    className="w-full bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 py-3.5 px-4 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition cursor-pointer touch-manipulation"
                   >
                     <span>Ikuti Tes Minat Bakat</span>
-                    <FileText className="w-3.5 h-3.5 text-blue-400" />
+                    <FileText className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                   </a>
                 </div>
               </motion.div>

@@ -35,13 +35,13 @@ const App: React.FC = () => {
               {[...Array(4)].map((_, i) => (
                 <React.Fragment key={i}>
                   <a 
-                    href="https://smktanjungpriok1.sch.id/ppdb" 
+                    href="https://smktanjungpriok1.sch.id" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="font-black text-xs md:text-sm uppercase tracking-[0.15em] px-12 hover:text-blue-700 transition-colors flex items-center"
                   >
                     <span className="mr-3">🚩</span>
-                    SELEKSI PENERIMAAN MURID BARU (SPMB) TAHUN PELAJARAN 2026/2027 TELAH DIBUKA! DAFTAR SEKARANG DI: smktanjungpriok1.sch.id/ppdb
+                    SELEKSI PENERIMAAN MURID BARU (SPMB) 2027/2028 GELOMBANG 1 : 1 DESEMBER 2026 s/d 28 FEBRUARI 2028 SECARA ONLINE DI: https://smktanjungpriok1.sch.id
                     <span className="ml-3">🔥</span>
                   </a>
                   <a 
