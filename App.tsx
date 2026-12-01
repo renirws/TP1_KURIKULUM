@@ -29,8 +29,8 @@ const App: React.FC = () => {
           <div className="bg-yellow-400 text-[#0f172a] py-2 overflow-hidden whitespace-nowrap border-b border-yellow-500">
             <motion.div 
               animate={{ x: ["0%", "-50%"] }}
-              transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-              className="flex shrink-0 items-center"
+              transition={{ repeat: Infinity, duration: 48, ease: "linear" }}
+              className="flex w-max shrink-0 items-center"
             >
               {[...Array(4)].map((_, i) => (
                 <React.Fragment key={i}>
@@ -38,21 +38,21 @@ const App: React.FC = () => {
                     href="https://smktanjungpriok1.sch.id" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="font-black text-xs md:text-sm uppercase tracking-[0.15em] px-12 hover:text-blue-700 transition-colors flex items-center"
+                    className="font-black text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.12em] sm:tracking-[0.15em] px-6 sm:px-12 hover:text-blue-700 transition-colors flex items-center touch-manipulation"
                   >
-                    <span className="mr-3">🚩</span>
+                    <span className="mr-2 sm:mr-3">🚩</span>
                     SELEKSI PENERIMAAN MURID BARU (SPMB) 2027/2028 GELOMBANG 1 : 1 DESEMBER 2026 s/d 28 FEBRUARI 2028 SECARA ONLINE DI: https://smktanjungpriok1.sch.id
-                    <span className="ml-3">🔥</span>
+                    <span className="ml-2 sm:ml-3">🔥</span>
                   </a>
                   <a 
                     href="https://tesminatbakatsmktp01.netlify.app/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="font-black text-xs md:text-sm uppercase tracking-[0.15em] px-12 text-[#2563eb] hover:text-blue-800 transition-colors flex items-center"
+                    className="font-black text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.12em] sm:tracking-[0.15em] px-6 sm:px-12 text-[#2563eb] hover:text-blue-800 transition-colors flex items-center touch-manipulation"
                   >
-                    <span className="mr-3">📝</span>
+                    <span className="mr-2 sm:mr-3">📝</span>
                     IKUTI TES MINAT BAKAT CALON SISWA DI: tesminatbakatsmktp01.netlify.app (Bagian dari SPMB)
-                    <span className="ml-3">✨</span>
+                    <span className="ml-2 sm:ml-3">✨</span>
                   </a>
                 </React.Fragment>
               ))}
