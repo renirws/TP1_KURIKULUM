@@ -68,7 +68,6 @@ const Home: React.FC = () => {
       keywords: "apk smk tanjung priok 1 download unduh pasang aplikasi android hp smartphone pwa web app resmi gratis" 
     },
     { title: "Jadwal SAS Ganjil TA 2026/2027 (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Jadwal resmi Sumatif Akhir Semester (SAS) Ganjil tanggal 7–11 Desember 2026 Kelas X–XII, 22 Pengawas & 79 Mapel.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 jadwal pengawas kelas mapel ujian" },
-    { title: "Daftar Siswa Update TKA 26-27 Okt", category: "Ujian TKA 2026", icon: <Layers className="w-6 h-6 text-indigo-600" />, link: "/warta#tka", desc: "Update daftar nama siswa, ruang lab & sesi Tes Kemampuan Akademik (TKA) 26-27 Oktober 2026 (7 lembar dokumen terlampir).", keywords: "tka tes kemampuan akademik 26 27 oktober kelas sesi lab ruang daftar nama siswa" },
     { title: "Formulir Ajuan SK Aktif Mengajar", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-emerald-600" />, link: "/guru#ajuan-sk", desc: "Formulir online resmi ajuan SK Aktif Mengajar TA 2026/2027 untuk sertifikasi & kedinasan. Kompatibel dibuka di smartphone.", keywords: "sk aktif mengajar formulir ajuan sk guru permohonan surat keputusan tunjangan sertifikasi nuptk mobile smartphone hp" },
     { title: "Katalog Buku Kemendikdasmen RI", category: "Buku & Kurikulum", icon: <BookOpen className="w-6 h-6 text-teal-600" />, link: "/warta#katalog-buku", desc: "Akses dan unduh gratis ribuan Buku Teks Utama Kurikulum Merdeka Kemendikdasmen RI resmi untuk siswa & guru SMK.", keywords: "katalog buku kemendikdasmen kurikulum merdeka buku teks siswa modul panduan guru unduh pdf resmi kemdikbud" },
     { title: "Portal Siswa & Jadwal KBM", category: "Layanan Siswa", icon: <Calendar className="w-6 h-6 text-emerald-600" />, link: "/siswa", desc: "Akses lembar jadwal pelajaran resmi Kelas X, XI, XII & agenda TKA serta direktori bimbingan & penempatan Prakerin.", keywords: "jadwal kbm pelajaran prakerin pkl bimbingan siswa kelas x xi xii kalender akademik dokumen" },
@@ -978,12 +977,12 @@ const Home: React.FC = () => {
               link="/warta#sas-ganjil"
             />
             <AnnouncementCard 
-              category="TKA 2026 • Daftar Siswa"
-              title="DAFTAR SISWA UPDATE KELAS & SESI TKA (104 PESERTA)"
-              date="26 - 27 Oktober 2026"
-              excerpt="Pembagian ruang laboratorium (Lab 1–4), ID server, dan jadwal sesi Tes Kemampuan Akademik (TKA) lengkap dengan 7 lembar daftar hadir."
-              imageUrl="/tka/page-1.svg"
-              link="/warta#tka"
+              category="Info Kurikulum • UKK Mandiri"
+              title="Pelaksanaan Uji Kompetensi Keahlian (UKK) Mandiri"
+              date="Tahun Ajaran 2026/2027"
+              excerpt="Panduan persiapan teknis bagi peserta didik Kelas XII untuk 4 konsentrasi keahlian dengan standar asesor industri dan sertifikasi berlisensi BNSP."
+              imageUrl="/assets/aistudio/logo_smk_100_px_f1891ed0.jpg"
+              link="/warta#ukk"
             />
             <AnnouncementCard 
               category="Buku Kurikulum Merdeka"
