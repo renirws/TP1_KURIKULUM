@@ -705,12 +705,12 @@ const News: React.FC = () => {
                     className="relative bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-800 select-none"
                     onDoubleClick={() => setSasInSliderZoom((prev) => (prev === 1 ? 1.8 : 1))}
                   >
-                    <div className="min-h-[280px] sm:min-h-[420px] max-h-[82vh] overflow-auto flex items-center justify-center p-2 sm:p-5 bg-slate-900/90 cursor-grab active:cursor-grabbing">
+                    <div className="min-h-[220px] sm:min-h-[380px] max-h-[82vh] overflow-auto flex items-center justify-center p-1.5 sm:p-4 bg-slate-900/90 cursor-grab active:cursor-grabbing">
                       <img
                         src={sasAttachments[sasSelectedSlide].imageUrl}
                         alt={sasAttachments[sasSelectedSlide].title}
                         style={{ transform: `scale(${sasInSliderZoom})`, transformOrigin: 'top center' }}
-                        className="w-full max-w-5xl h-auto object-contain transition-transform duration-200 shadow-2xl rounded-lg bg-white"
+                        className="w-full h-auto object-contain transition-transform duration-200 shadow-2xl rounded-lg bg-white"
                         loading="eager"
                       />
                     </div>

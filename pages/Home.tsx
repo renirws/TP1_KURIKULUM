@@ -975,7 +975,7 @@ const Home: React.FC = () => {
               title="SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027"
               date="7 - 11 Desember 2026"
               excerpt="Jadwal resmi pelaksanaan SAS Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 untuk Kelas X, XI, dan XII beserta 22 Pengawas Ruang & 79 Kode Mata Pelajaran."
-              imageUrl="/assets/aistudio/matpel_page-0001_a73e7e1d.jpg"
+              imageUrl="/assets/aistudio/matpel_page-0001_641a51aa.jpg"
               link="/warta#sas-ganjil"
             />
             <AnnouncementCard 
