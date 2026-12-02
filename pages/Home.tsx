@@ -68,7 +68,6 @@ const Home: React.FC = () => {
       keywords: "apk smk tanjung priok 1 download unduh pasang aplikasi android hp smartphone pwa web app resmi gratis" 
     },
     { title: "Jadwal SAS Ganjil TA 2026/2027 (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Jadwal resmi Sumatif Akhir Semester (SAS) Ganjil tanggal 7–11 Desember 2026 Kelas X–XII, 22 Pengawas & 79 Mapel.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 jadwal pengawas kelas mapel ujian" },
-    { title: "Jadwal Pelaksanaan TKA - ANBK 2026-2027", category: "Ujian TKA-ANBK Resmi", icon: <Award className="w-6 h-6 text-blue-600" />, link: "/warta#tka-anbk", desc: "Jadwal resmi Pelaksanaan TKA - ANBK TA 2026-2027 (26-29 Okt 2026). Shift I & II, 4 Laboratorium, mata uji, dan daftar Proktor/Teknisi terlampir.", keywords: "jadwal tka anbk 2026 2027 pelaksanaan tes kemampuan akademik ujian shift lab proktor teknisi oktober jakarta utara" },
     { title: "Daftar Siswa Update TKA 26-27 Okt", category: "Ujian TKA 2026", icon: <Layers className="w-6 h-6 text-indigo-600" />, link: "/warta#tka", desc: "Update daftar nama siswa, ruang lab & sesi Tes Kemampuan Akademik (TKA) 26-27 Oktober 2026 (7 lembar dokumen terlampir).", keywords: "tka tes kemampuan akademik 26 27 oktober kelas sesi lab ruang daftar nama siswa" },
     { title: "Formulir Ajuan SK Aktif Mengajar", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-emerald-600" />, link: "/guru#ajuan-sk", desc: "Formulir online resmi ajuan SK Aktif Mengajar TA 2026/2027 untuk sertifikasi & kedinasan. Kompatibel dibuka di smartphone.", keywords: "sk aktif mengajar formulir ajuan sk guru permohonan surat keputusan tunjangan sertifikasi nuptk mobile smartphone hp" },
     { title: "Katalog Buku Kemendikdasmen RI", category: "Buku & Kurikulum", icon: <BookOpen className="w-6 h-6 text-teal-600" />, link: "/warta#katalog-buku", desc: "Akses dan unduh gratis ribuan Buku Teks Utama Kurikulum Merdeka Kemendikdasmen RI resmi untuk siswa & guru SMK.", keywords: "katalog buku kemendikdasmen kurikulum merdeka buku teks siswa modul panduan guru unduh pdf resmi kemdikbud" },
@@ -979,12 +978,12 @@ const Home: React.FC = () => {
               link="/warta#sas-ganjil"
             />
             <AnnouncementCard 
-              category="TKA - ANBK 2026/2027 • Resmi"
-              title="JADWAL PELAKSANAAN TKA - ANBK TAHUN PELAJARAN 2026-2027"
-              date="26 - 29 Oktober 2026"
-              excerpt="Jadwal resmi pelaksanaan TKA - ANBK TA 2026-2027 tanggal 26–29 Oktober 2026. Pembagian Shift 1 & 2, alokasi 4 Laboratorium, mata uji, serta tim Proktor & Teknisi terlampir."
-              imageUrl="/assets/aistudio/jadwal_tka-anbk_2026-2027_c9ac7e6a.jpg"
-              link="/warta#tka-anbk"
+              category="TKA 2026 • Daftar Siswa"
+              title="DAFTAR SISWA UPDATE KELAS & SESI TKA (104 PESERTA)"
+              date="26 - 27 Oktober 2026"
+              excerpt="Pembagian ruang laboratorium (Lab 1–4), ID server, dan jadwal sesi Tes Kemampuan Akademik (TKA) lengkap dengan 7 lembar daftar hadir."
+              imageUrl="/tka/page-1.svg"
+              link="/warta#tka"
             />
             <AnnouncementCard 
               category="Buku Kurikulum Merdeka"

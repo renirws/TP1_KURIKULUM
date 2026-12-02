@@ -40,10 +40,10 @@
       "icons": [{ "src": "/assets/aistudio/logo_smk_100_px_f1891ed0.jpg", "sizes": "100x100", "type": "image/jpeg" }]
     },
     {
-      "name": "Jadwal TKA - ANBK",
-      "short_name": "Ujian TKA",
-      "description": "Jadwal Pelaksanaan TKA - ANBK & 104 Peserta Siswa",
-      "url": "/warta#tka-anbk",
+      "name": "Jadwal SAS Ganjil",
+      "short_name": "SAS Ganjil",
+      "description": "Jadwal Sumatif Akhir Semester Ganjil TA 2026/2027 (7–11 Des)",
+      "url": "/warta#sas-ganjil",
       "icons": [{ "src": "/assets/aistudio/logo_smk_100_px_f1891ed0.jpg", "sizes": "100x100", "type": "image/jpeg" }]
     },
     {
