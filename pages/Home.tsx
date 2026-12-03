@@ -67,6 +67,7 @@ const Home: React.FC = () => {
       desc: "Unduh dan pasang aplikasi mobile APK resmi di HP Android & iOS. Ringan (< 5MB), cepat, akses offline jadwal guru & siswa.", 
       keywords: "apk smk tanjung priok 1 download unduh pasang aplikasi android hp smartphone pwa web app resmi gratis" 
     },
+    { title: "Ujian TikTok Shop by Tokopedia (4 Des)", category: "Kelas Industri WSA", icon: <FileText className="w-6 h-6 text-pink-600" />, link: "/warta#wsa-tiktok", desc: "Jadwal Ujian Kelas Industri Start Academy (WSA) Jumat, 4 Desember 2026: 3 Sesi, Lab 1–4 DKV (100 Siswa).", keywords: "tiktok shop tokopedia start academy wsa kelas industri ujian 4 desember 2026 lab dkv jadwal" },
     { title: "Jadwal SAS Ganjil TA 2026/2027 (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Jadwal resmi Sumatif Akhir Semester (SAS) Ganjil tanggal 7–11 Desember 2026 Kelas X–XII, 22 Pengawas & 79 Mapel.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 jadwal pengawas kelas mapel ujian" },
     { title: "Formulir Ajuan SK Aktif Mengajar", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-emerald-600" />, link: "/guru#ajuan-sk", desc: "Formulir online resmi ajuan SK Aktif Mengajar TA 2026/2027 untuk sertifikasi & kedinasan. Kompatibel dibuka di smartphone.", keywords: "sk aktif mengajar formulir ajuan sk guru permohonan surat keputusan tunjangan sertifikasi nuptk mobile smartphone hp" },
     { title: "Katalog Buku Kemendikdasmen RI", category: "Buku & Kurikulum", icon: <BookOpen className="w-6 h-6 text-teal-600" />, link: "/warta#katalog-buku", desc: "Akses dan unduh gratis ribuan Buku Teks Utama Kurikulum Merdeka Kemendikdasmen RI resmi untuk siswa & guru SMK.", keywords: "katalog buku kemendikdasmen kurikulum merdeka buku teks siswa modul panduan guru unduh pdf resmi kemdikbud" },
@@ -115,8 +116,8 @@ const Home: React.FC = () => {
       answer: "Bapak/Ibu Dewan Guru SMK Tanjung Priok 1 dapat mengajukan permohonan penerbitan SK Aktif Mengajar TA 2026/2027 secara langsung melalui ponsel pintar di tautan resmi https://forms.gle/3KAELyz4A8KMXsDR6 atau lewat menu Portal Guru. Cukup mengisi biodata nama lengkap, NIP/NUPTK/NPK, mata pelajaran diampu, jumlah jam mengajar, dan keperluan berkas (sertifikasi guru, rekening bank, pengurusan NUPTK, atau dinas). Berkas akan diproses dan diterbitkan tim kurikulum dalam 1-2 hari kerja."
     },
     {
-      question: "Kapan jadwal pelaksanaan TKA - ANBK Tahun Pelajaran 2026-2027 dan bagaimana cara cek daftar 104 siswa peserta?",
-      answer: "Pelaksanaan TKA - ANBK Tahun Pelajaran 2026-2027 berlangsung pada 26 s.d 29 Oktober 2026 di 4 laboratorium komputer. Shift I (07.00 - 09.00 WIB) diikuti 60 siswa (Lab 1, 2, 3, 4/TL) dan Shift II (09.30 - 11.30 WIB) diikuti 44 siswa (Lab 1, 2, 3). Daftar lengkap 104 siswa, username login (K01020018...), nama proktor, teknisi, serta unduhan berkas PDF resmi (2.1 MB) dan 7 lembar scan autentik dapat dicek langsung melalui menu Warta Kurikulum di website/APK ini."
+      question: "Kapan jadwal Ujian Kelas Industri TikTok Shop by Tokopedia dan SAS Ganjil TA 2026/2027?",
+      answer: "Ujian Berbasis Komputer Kelas Industri Start Academy (WSA) – TikTok Shop by Tokopedia dilaksanakan pada hari Jumat, 4 Desember 2026 dalam 3 Sesi (08.30–11.30 WIB) di Lab 1–4 DKV untuk 100 siswa Kelas X & XI. Selanjutnya, Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 berlangsung pada 7–11 Desember 2026 untuk Kelas X–XII. Seluruh jadwal slide slider zoomable, pencarian nama peserta, dan PDF resmi dapat diakses langsung di menu Warta."
     }
   ];
 
@@ -469,8 +470,8 @@ const Home: React.FC = () => {
                   <div className="flex items-start space-x-3 bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl">
                     <Award className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-black text-white block">Jadwal TKA - ANBK</span>
-                      <span className="text-[11px] text-slate-400 block mt-0.5">Data 104 peserta &amp; alokasi ruang lab</span>
+                      <span className="text-xs font-black text-white block">TikTok Shop &amp; SAS</span>
+                      <span className="text-[11px] text-slate-400 block mt-0.5">Jadwal Ujian WSA 4 Des &amp; SAS 7–11 Des</span>
                     </div>
                   </div>
                 </div>
@@ -541,8 +542,8 @@ const Home: React.FC = () => {
                         <span className="text-xs font-black text-white">29 Lembar Revisi Guru &amp; Siswa</span>
                       </div>
                       <div className="bg-emerald-900/40 border border-emerald-500/30 p-2.5 rounded-xl">
-                        <span className="text-[9px] font-bold text-emerald-300 uppercase block">Ujian TKA-ANBK 2026/2027</span>
-                        <span className="text-xs font-black text-white">104 Peserta • 4 Lab Komputer</span>
+                        <span className="text-[9px] font-bold text-emerald-300 uppercase block">Kelas Industri WSA • 4 Des 2026</span>
+                        <span className="text-xs font-black text-white">TikTok Shop by Tokopedia • 4 Lab DKV</span>
                       </div>
                       <div className="bg-amber-900/40 border border-amber-500/30 p-2.5 rounded-xl">
                         <span className="text-[9px] font-bold text-amber-300 uppercase block">Layanan Pendidik</span>
@@ -967,7 +968,15 @@ const Home: React.FC = () => {
             </Link>
           </header>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <AnnouncementCard 
+              category="Kelas Industri • WSA"
+              title='Ujian Kelas Industri "TikTok Shop by Tokopedia"'
+              date="Jumat, 4 Desember 2026"
+              excerpt="Jadwal resmi Ujian Berbasis Komputer Start Academy (WSA) TikTok Shop by Tokopedia Jumat, 4 Desember 2026: 3 Sesi, Lab 1–4 DKV (100 Siswa)."
+              imageUrl="/wsa-tiktok/page-1.svg"
+              link="/warta#wsa-tiktok"
+            />
             <AnnouncementCard 
               category="SAS Ganjil 2026/2027 • Terbaru"
               title="SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027"
