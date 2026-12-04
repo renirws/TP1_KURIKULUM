@@ -34,8 +34,8 @@ export const BottomNav: React.FC = () => {
 
   const secondaryMenu = [
     { name: 'Pasang APK Resmi HP', path: '/#unduh-apk', icon: <Smartphone className="w-5 h-5 text-indigo-600" />, desc: 'Unduh & Pasang Cepat di Android/iOS' },
+    { name: 'Panduan & Jadwal SAS Ganjil', path: '/warta#sas-ganjil', icon: <Calendar className="w-5 h-5 text-amber-600" />, desc: 'Panduan Ujian Online (App) & Jadwal 7–11 Des' },
     { name: 'Ujian TikTok Shop (4 Des)', path: '/warta#wsa-tiktok', icon: <Sparkles className="w-5 h-5 text-pink-600" />, desc: 'Kelas Industri WSA • 3 Sesi • Lab 1–4 DKV' },
-    { name: 'Jadwal SAS Ganjil (7–11 Des)', path: '/warta#sas-ganjil', icon: <Calendar className="w-5 h-5 text-amber-600" />, desc: 'Asesmen Kelas X–XII, 22 Pengawas & 79 Mapel' },
     { name: 'Ajuan SK Aktif Mengajar', path: '/guru#ajuan-sk', icon: <FileText className="w-5 h-5 text-emerald-500" />, desc: 'Formulir Daring Guru TA 2026/2027' },
     { name: 'Katalog Buku Kemendikdasmen', path: '/warta#katalog-buku', icon: <BookOpen className="w-5 h-5 text-teal-500" />, desc: 'Buku Teks & Panduan Guru Gratis' },
     { name: 'Kurikulum', path: '/kurikulum', icon: <BookOpen className="w-5 h-5 text-blue-500" />, desc: 'Struktur KBM & Jam Pelajaran' },

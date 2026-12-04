@@ -38,6 +38,96 @@ export interface SasAttachmentSlide {
   downloadName: string;
 }
 
+export interface SasPanduanSlide {
+  id: string;
+  page: number;
+  pageLabel: string;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  downloadName: string;
+}
+
+export const SAS_PANDUAN_PDF_URL =
+  '/assets/aistudio/PANDUAN_UJIAN_PAS_2026_UNTUK_SISWA_fd4c4a1a.pdf';
+
+export const SAS_ANDROID_APK_DRIVE_URL =
+  'https://drive.google.com/drive/folders/1vUnu-HVbKBp51z3VISD4EjbkyxNGcDzp';
+
+export const sasPanduanSlides: SasPanduanSlide[] = [
+  {
+    id: 'panduan-hal-1',
+    page: 1,
+    pageLabel: 'Hal. 1 / 7',
+    shortLabel: 'Sampul & Portal',
+    title: 'Sampul Panduan Ujian PAS Berbasis Aplikasi (7–11 Des 2026)',
+    subtitle: 'Tampilan awal Pemeriksaan Keamanan Perangkat & Persetujuan Tata Tertib',
+    imageUrl: '/sas-panduan/page-1.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-1-Sampul.jpg',
+  },
+  {
+    id: 'panduan-hal-2',
+    page: 2,
+    pageLabel: 'Hal. 2 / 7',
+    shortLabel: 'Unduh APK / iOS',
+    title: 'Cara Mendownload Aplikasi Ujian (Android & iPhone)',
+    subtitle: 'Android via Google Drive (SMK TP1 Exambrowser) & iOS via App Store (SafeExamBrowser)',
+    imageUrl: '/sas-panduan/page-2.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-2-Download-Aplikasi.jpg',
+  },
+  {
+    id: 'panduan-hal-3',
+    page: 3,
+    pageLabel: 'Hal. 3 / 7',
+    shortLabel: 'Peringatan & Bantuan',
+    title: 'Peringatan Sebelum Membuka Aplikasi & Kontak Teknis',
+    subtitle: 'Baterai >70%, matikan Mode Baca, penanganan Layar Merah & kontak teknisi',
+    imageUrl: '/sas-panduan/page-3.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-3-Peringatan.jpg',
+  },
+  {
+    id: 'panduan-hal-4',
+    page: 4,
+    pageLabel: 'Hal. 4 / 7',
+    shortLabel: 'Mulai Ujian',
+    title: 'Cara Memulai Ujian (Android Exambrowser & iPhone Barcode)',
+    subtitle: 'Langkah klik Mulai Ujian di Android atau Scan Barcode di SafeExamBrowser iOS',
+    imageUrl: '/sas-panduan/page-4.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-4-Mulai-Ujian.jpg',
+  },
+  {
+    id: 'panduan-hal-5',
+    page: 5,
+    pageLabel: 'Hal. 5 / 7',
+    shortLabel: 'Login & Kendala',
+    title: 'Cara Login & Solusi Kendala (Akun Diblokir / Mode Lobby)',
+    subtitle: 'Gunakan No. Ujian & Password pada Kartu Login Peserta + solusi 2 kendala umum',
+    imageUrl: '/sas-panduan/page-5.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-5-Login-Kendala.jpg',
+  },
+  {
+    id: 'panduan-hal-6',
+    page: 6,
+    pageLabel: 'Hal. 6 / 7',
+    shortLabel: 'Tata Tertib (9 Poin)',
+    title: 'Tata Tertib Pelaksanaan Ujian (Wajib Aplikasi + LJK • 90 Menit)',
+    subtitle: '9 aturan resmi pengerjaan soal di aplikasi & LJK serta izin keluar pengawas',
+    imageUrl: '/sas-panduan/page-6.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-6-Tata-Tertib.jpg',
+  },
+  {
+    id: 'panduan-hal-7',
+    page: 7,
+    pageLabel: 'Hal. 7 / 7',
+    shortLabel: 'Penutup',
+    title: 'Penutup — Selamat Mengerjakan Ujian PAS/SAS Ganjil 2026',
+    subtitle: 'Silakan ajukan pertanyaan kepada pengawas ruang atau panitia bila ada kendala',
+    imageUrl: '/sas-panduan/page-7.jpg',
+    downloadName: 'Panduan-Ujian-SAS-Ganjil-2026-Hal-7-Penutup.jpg',
+  },
+];
+
 export const SAS_CLASSES = [
   'X-DKV-1',
   'X-MK-1',

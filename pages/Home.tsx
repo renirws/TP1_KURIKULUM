@@ -67,8 +67,8 @@ const Home: React.FC = () => {
       desc: "Unduh dan pasang aplikasi mobile APK resmi di HP Android & iOS. Ringan (< 5MB), cepat, akses offline jadwal guru & siswa.", 
       keywords: "apk smk tanjung priok 1 download unduh pasang aplikasi android hp smartphone pwa web app resmi gratis" 
     },
+    { title: "Panduan Ujian & Jadwal SAS Ganjil (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Panduan Ujian Online (SMK TP1 Exambrowser & SafeExamBrowser), tata tertib 90 menit + LJK, serta jadwal Kelas X–XII.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 panduan ujian online exambrowser safeexambrowser ljk jadwal pengawas mapel" },
     { title: "Ujian TikTok Shop by Tokopedia (4 Des)", category: "Kelas Industri WSA", icon: <FileText className="w-6 h-6 text-pink-600" />, link: "/warta#wsa-tiktok", desc: "Jadwal Ujian Kelas Industri Start Academy (WSA) Jumat, 4 Desember 2026: 3 Sesi, Lab 1–4 DKV (100 Siswa).", keywords: "tiktok shop tokopedia start academy wsa kelas industri ujian 4 desember 2026 lab dkv jadwal" },
-    { title: "Jadwal SAS Ganjil TA 2026/2027 (7–11 Des)", category: "Asesmen Semester Ganjil", icon: <FileText className="w-6 h-6 text-amber-600" />, link: "/warta#sas-ganjil", desc: "Jadwal resmi Sumatif Akhir Semester (SAS) Ganjil tanggal 7–11 Desember 2026 Kelas X–XII, 22 Pengawas & 79 Mapel.", keywords: "sas sumatif akhir semester ganjil 7 11 desember 2026 jadwal pengawas kelas mapel ujian" },
     { title: "Formulir Ajuan SK Aktif Mengajar", category: "Layanan Guru", icon: <FileText className="w-6 h-6 text-emerald-600" />, link: "/guru#ajuan-sk", desc: "Formulir online resmi ajuan SK Aktif Mengajar TA 2026/2027 untuk sertifikasi & kedinasan. Kompatibel dibuka di smartphone.", keywords: "sk aktif mengajar formulir ajuan sk guru permohonan surat keputusan tunjangan sertifikasi nuptk mobile smartphone hp" },
     { title: "Katalog Buku Kemendikdasmen RI", category: "Buku & Kurikulum", icon: <BookOpen className="w-6 h-6 text-teal-600" />, link: "/warta#katalog-buku", desc: "Akses dan unduh gratis ribuan Buku Teks Utama Kurikulum Merdeka Kemendikdasmen RI resmi untuk siswa & guru SMK.", keywords: "katalog buku kemendikdasmen kurikulum merdeka buku teks siswa modul panduan guru unduh pdf resmi kemdikbud" },
     { title: "Portal Siswa & Jadwal KBM", category: "Layanan Siswa", icon: <Calendar className="w-6 h-6 text-emerald-600" />, link: "/siswa", desc: "Akses lembar jadwal pelajaran resmi Kelas X, XI, XII & agenda TKA serta direktori bimbingan & penempatan Prakerin.", keywords: "jadwal kbm pelajaran prakerin pkl bimbingan siswa kelas x xi xii kalender akademik dokumen" },
@@ -970,20 +970,20 @@ const Home: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <AnnouncementCard 
+              category="SAS Ganjil 2026/2027 • Panduan App"
+              title="PANDUAN UJIAN ONLINE & JADWAL SAS GANJIL TA 2026/2027"
+              date="7 - 11 Desember 2026"
+              excerpt="Panduan resmi ujian berbasis aplikasi (SMK TP1 Exambrowser & SafeExamBrowser), tata tertib LJK (90 mnt), dan jadwal SAS Ganjil Kelas X–XII."
+              imageUrl="/sas-panduan/page-1.jpg"
+              link="/warta#sas-ganjil"
+            />
+            <AnnouncementCard 
               category="Kelas Industri • WSA"
               title='Ujian Kelas Industri "TikTok Shop by Tokopedia"'
               date="Jumat, 4 Desember 2026"
               excerpt="Jadwal resmi Ujian Berbasis Komputer Start Academy (WSA) TikTok Shop by Tokopedia Jumat, 4 Desember 2026: 3 Sesi, Lab 1–4 DKV (100 Siswa)."
               imageUrl="/wsa-tiktok/page-1.svg"
               link="/warta#wsa-tiktok"
-            />
-            <AnnouncementCard 
-              category="SAS Ganjil 2026/2027 • Terbaru"
-              title="SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027"
-              date="7 - 11 Desember 2026"
-              excerpt="Jadwal resmi pelaksanaan SAS Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 untuk Kelas X, XI, dan XII beserta 22 Pengawas Ruang & 79 Kode Mata Pelajaran."
-              imageUrl="/assets/aistudio/matpel_page-0001_641a51aa.jpg"
-              link="/warta#sas-ganjil"
             />
             <AnnouncementCard 
               category="Info Kurikulum • UKK Mandiri"

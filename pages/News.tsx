@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { SEO } from '../components/SEO';
+import { WsaTiktokSection } from '../components/WsaTiktokSection';
 import { 
   Calendar, 
   Clock, 
@@ -12,7 +13,6 @@ import {
   CheckCircle2, 
   Sparkles, 
   FileText, 
-  Layers, 
   Download, 
   Printer, 
   Search, 
@@ -28,25 +28,25 @@ import {
   Users,
   ClipboardList,
   Upload,
-  ShoppingBag,
-  MapPin,
-  Filter
+  Smartphone,
+  AlertTriangle,
+  KeyRound,
+  PhoneCall,
+  QrCode
 } from 'lucide-react';
 import {
   SAS_CLASSES,
+  SAS_PANDUAN_PDF_URL,
+  SAS_ANDROID_APK_DRIVE_URL,
   sasAttachments,
+  sasPanduanSlides,
   sasDaySchedules,
   sasPengawasList,
   sasMapelList,
   getSasMapelName,
-  getSasPengawasName
+  getSasPengawasName,
+  type SasPanduanSlide
 } from '../services/sasGanjilData';
-import {
-  WSA_PDF_URL,
-  wsaSlides,
-  wsaStudents,
-  type WsaSlide
-} from '../services/wsaTiktokData';
 
 const News: React.FC = () => {
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
@@ -56,16 +56,15 @@ const News: React.FC = () => {
   const [zoomScale, setZoomScale] = useState(1);
   const [copiedKatalogLink, setCopiedKatalogLink] = useState(false);
 
-  // Ujian Kelas Industri "TikTok Shop by Tokopedia" (Jumat, 4 Desember 2026) State
+  // Ujian Kelas Industri "TikTok Shop by Tokopedia" (Jumat, 4 Desember 2026) Tab State
   const [wsaActiveTab, setWsaActiveTab] = useState<'slider' | 'peserta'>('slider');
-  const [wsaSelectedSlide, setWsaSelectedSlide] = useState<number>(0);
-  const [wsaInSliderZoom, setWsaInSliderZoom] = useState<number>(1);
-  const [wsaSearchQuery, setWsaSearchQuery] = useState<string>('');
-  const [wsaSessionFilter, setWsaSessionFilter] = useState<'Semua' | 'Sesi 1' | 'Sesi 2' | 'Sesi 3'>('Semua');
-  const [wsaLabFilter, setWsaLabFilter] = useState<string>('Semua');
 
   // SAS Ganjil TA 2026/2027 (7 - 11 Desember 2026) State
-  const [sasActiveTab, setSasActiveTab] = useState<'dokumen' | 'jadwal' | 'kode'>('dokumen');
+  const [sasActiveTab, setSasActiveTab] = useState<'panduan' | 'dokumen' | 'jadwal' | 'kode'>('panduan');
+  const [sasPanduanStep, setSasPanduanStep] = useState<'unduh' | 'peringatan' | 'login' | 'tatib'>('unduh');
+  const [sasPanduanViewMode, setSasPanduanViewMode] = useState<'ringkasan' | 'slide'>('ringkasan');
+  const [sasPanduanSlideIdx, setSasPanduanSlideIdx] = useState<number>(0);
+  const [sasPanduanZoom, setSasPanduanZoom] = useState<number>(1);
   const [sasSelectedSlide, setSasSelectedSlide] = useState<number>(0);
   const [sasInSliderZoom, setSasInSliderZoom] = useState<number>(1);
   const [sasSelectedDay, setSasSelectedDay] = useState<string>('senin');
@@ -82,8 +81,9 @@ const News: React.FC = () => {
         setTimeout(() => {
           document.getElementById('wsa-tiktok')?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
-      } else if (hash === '#sas-ganjil' || hash === '#sas-jadwal') {
+      } else if (hash === '#sas-ganjil' || hash === '#sas-jadwal' || hash === '#sas-panduan') {
         if (hash === '#sas-jadwal') setSasActiveTab('jadwal');
+        else setSasActiveTab('panduan');
         setTimeout(() => {
           document.getElementById('sas-ganjil')?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
@@ -186,24 +186,9 @@ const News: React.FC = () => {
     return sasDaySchedules.find((d) => d.id === sasSelectedDay) || sasDaySchedules[0];
   }, [sasSelectedDay]);
 
-  const filteredWsaStudents = useMemo(() => {
-    const q = wsaSearchQuery.toLowerCase().trim();
-    return wsaStudents.filter((s) => {
-      const matchQuery =
-        !q ||
-        s.name.toLowerCase().includes(q) ||
-        s.kelas.toLowerCase().includes(q) ||
-        s.lab.toLowerCase().includes(q);
-      const matchSession = wsaSessionFilter === 'Semua' || s.sesi === wsaSessionFilter;
-      const matchLab =
-        wsaLabFilter === 'Semua' || s.lab.toLowerCase() === wsaLabFilter.toLowerCase();
-      return matchQuery && matchSession && matchLab;
-    });
-  }, [wsaSearchQuery, wsaSessionFilter, wsaLabFilter]);
-
-  const wsaGalleryItems = useMemo(
+  const sasPanduanGalleryItems = useMemo(
     () =>
-      wsaSlides.map((s: WsaSlide) => ({
+      sasPanduanSlides.map((s: SasPanduanSlide) => ({
         imageUrl: s.imageUrl,
         title: `${s.pageLabel} • ${s.title}`,
       })),
@@ -216,15 +201,15 @@ const News: React.FC = () => {
     "@graph": [
       {
         "@type": "Event",
-        "name": "Ujian Kelas Industri Start Academy (WSA) - TikTok Shop by Tokopedia",
-        "description": "Jadwal resmi Ujian Berbasis Komputer Kelas Industri TikTok Shop by Tokopedia (Start Academy / WSA) SMK Tanjung Priok 1 Jakarta Utara hari Jumat, 4 Desember 2026 dalam 3 sesi (08.30–11.30 WIB) di Lab 1, 2, 3, dan 4 DKV untuk 100 peserta didik Kelas X & XI.",
-        "startDate": "2026-12-04T08:30:00+07:00",
-        "endDate": "2026-12-04T11:30:00+07:00",
+        "name": "Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027 & Panduan Ujian Online",
+        "description": "Informasi, panduan ujian berbasis aplikasi (SMK TP1 Exambrowser Android & SafeExamBrowser iOS), tata tertib 90 menit + LJK, serta jadwal resmi pelaksanaan Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 SMK Tanjung Priok 1 tanggal 7 s.d 11 Desember 2026 untuk Kelas X, XI, dan XII.",
+        "startDate": "2026-12-07T07:00:00+07:00",
+        "endDate": "2026-12-11T11:30:00+07:00",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
-          "name": "Lab 1 - Lab 4 DKV SMK Tanjung Priok 1",
+          "name": "Ruang Kelas X - XII SMK Tanjung Priok 1",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Jl. Mangga No.3, Lagoa, Koja",
@@ -242,15 +227,15 @@ const News: React.FC = () => {
       },
       {
         "@type": "Event",
-        "name": "Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027",
-        "description": "Informasi dan jadwal resmi pelaksanaan Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 SMK Tanjung Priok 1 Jakarta Utara tanggal 7 s.d 11 Desember 2026 untuk Kelas X, XI, dan XII beserta daftar 22 pengawas ruang dan 79 kode mata pelajaran.",
-        "startDate": "2026-12-07T07:00:00+07:00",
-        "endDate": "2026-12-11T11:30:00+07:00",
+        "name": "Ujian Kelas Industri Start Academy (WSA) - TikTok Shop by Tokopedia",
+        "description": "Jadwal resmi Ujian Berbasis Komputer Kelas Industri TikTok Shop by Tokopedia (Start Academy / WSA) SMK Tanjung Priok 1 Jakarta Utara hari Jumat, 4 Desember 2026 dalam 3 sesi (08.30–11.30 WIB) di Lab 1, 2, 3, dan 4 DKV untuk 100 peserta didik Kelas X & XI.",
+        "startDate": "2026-12-04T08:30:00+07:00",
+        "endDate": "2026-12-04T11:30:00+07:00",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
-          "name": "Ruang Kelas X - XII SMK Tanjung Priok 1",
+          "name": "Lab 1 - Lab 4 DKV SMK Tanjung Priok 1",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Jl. Mangga No.3, Lagoa, Koja",
@@ -284,18 +269,18 @@ const News: React.FC = () => {
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Ujian Kelas Industri TikTok Shop by Tokopedia (4 Des 2026)",
-            "item": "https://tp1kurikulum.my.id/warta#wsa-tiktok"
+            "name": "Panduan & Jadwal SAS Ganjil TA 2026/2027 (7–11 Des 2026)",
+            "item": "https://tp1kurikulum.my.id/warta#sas-ganjil"
           }
         ]
       },
       {
         "@type": "WebApplication",
-        "name": "APK Kurikulum, Jadwal TikTok Shop by Tokopedia & SAS Ganjil SMK Tanjung Priok 1",
+        "name": "APK Kurikulum, Panduan Ujian SAS Ganjil & Jadwal TikTok Shop SMK Tanjung Priok 1",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All Mobile and Desktop",
         "url": "https://tp1kurikulum.my.id/warta",
-        "description": "Aplikasi Web Mobile untuk cek jadwal Ujian Kelas Industri TikTok Shop by Tokopedia 4 Desember 2026, Sumatif Akhir Semester (SAS) Ganjil 7-11 Desember 2026, katalog buku Kemendikdasmen, dan info UKK Mandiri."
+        "description": "Aplikasi Web Mobile untuk panduan ujian online SAS Ganjil (SMK TP1 Exambrowser & SafeExamBrowser), jadwal SAS 7-11 Desember 2026, Ujian Kelas Industri TikTok Shop by Tokopedia 4 Desember 2026, dan katalog buku Kemendikdasmen."
       }
     ]
   };
@@ -303,9 +288,9 @@ const News: React.FC = () => {
   return (
     <main className="min-h-screen bg-gray-50 py-8 md:py-12 overflow-x-hidden">
       <SEO 
-        title="Jadwal Ujian Kelas Industri TikTok Shop by Tokopedia & SAS Ganjil | SMK TANJUNG PRIOK 1"
-        description="Jadwal resmi Ujian Kelas Industri TikTok Shop by Tokopedia (Start Academy / WSA) hari Jumat 4 Desember 2026 (3 Sesi, Lab 1-4 DKV, 100 Siswa) serta jadwal Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 di SMK Tanjung Priok 1 Jakarta Utara. Tampilan responsif smartphone dengan slide slider zoomable."
-        keywords="Ujian Kelas Industri TikTok Shop by Tokopedia, Start Academy WSA SMK Tanjung Priok 1, Jadwal Ujian 4 Desember 2026, Sumatif Akhir Semester Ganjil 2026, Jadwal SAS Ganjil SMK Tanjung Priok 1, Warta Berita SMK Tanjung Priok 1, APK Kurikulum SMK Tanjung Priok 1"
+        title="Panduan Ujian Online & Jadwal SAS Ganjil TA 2026/2027 | SMK TANJUNG PRIOK 1"
+        description="Panduan resmi ujian online berbasis aplikasi (SMK TP1 Exambrowser Android & SafeExamBrowser iOS) dan jadwal Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 tanggal 7–11 Desember 2026 serta Ujian Kelas Industri TikTok Shop by Tokopedia 4 Desember 2026 di SMK Tanjung Priok 1 Jakarta Utara."
+        keywords="Panduan Ujian Online SAS Ganjil 2026, SMK TP1 Exambrowser, SafeExamBrowser SMK Tanjung Priok 1, Sumatif Akhir Semester Ganjil 2026, Jadwal SAS Ganjil SMK Tanjung Priok 1, Ujian Kelas Industri TikTok Shop by Tokopedia, Warta Berita SMK Tanjung Priok 1"
         canonical="https://tp1kurikulum.my.id/warta"
         schemaMarkup={newsSeoSchema}
       />
@@ -329,16 +314,16 @@ const News: React.FC = () => {
                 <span>Pilih Warta:</span>
               </span>
               <a 
-                href="#wsa-tiktok" 
-                className="bg-gradient-to-r from-rose-600 via-pink-600 to-fuchsia-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:brightness-110 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
-              >
-                <span>🛍️ Ujian TikTok Shop (4 Des)</span>
-              </a>
-              <a 
                 href="#sas-ganjil" 
                 className="bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:from-amber-600 hover:to-orange-700 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>📝 SAS Ganjil TA 2026/2027 (7–11 Des)</span>
+              </a>
+              <a 
+                href="#wsa-tiktok" 
+                className="bg-gradient-to-r from-rose-600 via-pink-600 to-fuchsia-600 text-white font-extrabold px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-sm hover:brightness-110 transition flex items-center gap-1.5 cursor-pointer touch-manipulation"
+              >
+                <span>🛍️ Ujian TikTok Shop (4 Des)</span>
               </a>
               <a 
                 href="#katalog-buku" 
@@ -356,575 +341,7 @@ const News: React.FC = () => {
           </header>
 
           {/* =========================================================================
-              FEATURED SECTION 1: UJIAN KELAS INDUSTRI TIKTOK SHOP BY TOKOPEDIA (4 DESEMBER 2026)
-             ========================================================================= */}
-          <article id="wsa-tiktok" className="bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border border-pink-200/80 scroll-mt-24">
-            <header className="bg-gradient-to-br from-[#09090b] via-[#831843] to-[#0f172a] p-6 md:p-12 text-white relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none hidden sm:block">
-                <ShoppingBag className="w-80 h-80 text-white" />
-              </div>
-              <div className="relative z-10 space-y-4">
-                <div className="flex flex-wrap items-center gap-2 md:gap-3">
-                  <span className="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black px-3.5 py-1 rounded-full text-[11px] md:text-xs uppercase tracking-widest shadow-md flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 fill-current" />
-                    <span>KELAS INDUSTRI • START ACADEMY (WSA)</span>
-                  </span>
-                  <span className="bg-emerald-500/20 backdrop-blur-md text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>JUMAT, 4 DESEMBER 2026</span>
-                  </span>
-                  <span className="bg-white/15 backdrop-blur-md text-pink-100 border border-white/20 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-pink-300" />
-                    <span>100 PESERTA • 3 SESI • 4 LAB DKV</span>
-                  </span>
-                </div>
-
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
-                  UJIAN KELAS INDUSTRI &ldquo;TIKTOK SHOP BY TOKOPEDIA&rdquo;
-                </h1>
-
-                <p className="text-pink-50/90 leading-relaxed text-sm md:text-base lg:text-lg max-w-3xl font-medium">
-                  Pelaksanaan <strong>Ujian Berbasis Komputer Kelas Industri Start Academy (WSA) – TikTok Shop by Tokopedia</strong> SMK Tanjung Priok 1 Jakarta Utara dilaksanakan pada hari <strong>Jumat, tanggal 4 Desember 2026</strong> dalam <strong>3 Sesi (08.30 – 11.30 WIB)</strong> di <strong>Lab 1, Lab 2, Lab 3, dan Lab 4 DKV</strong>.
-                </p>
-
-                <div className="pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWsaActiveTab('slider');
-                      handleZoom(
-                        wsaSlides[wsaSelectedSlide].imageUrl,
-                        `${wsaSlides[wsaSelectedSlide].pageLabel} • ${wsaSlides[wsaSelectedSlide].title}`,
-                        wsaGalleryItems,
-                        wsaSelectedSlide
-                      );
-                    }}
-                    className="inline-flex items-center gap-2 bg-pink-500 hover:bg-pink-400 text-white font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                    <span>ZOOM SLIDE JADWAL ({wsaSlides[wsaSelectedSlide].pageLabel})</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWsaActiveTab('peserta');
-                      setTimeout(() => {
-                        document.getElementById('wsa-tab-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }, 60);
-                    }}
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation"
-                  >
-                    <Search className="w-4 h-4 text-pink-300" />
-                    <span>CARI NAMA &amp; RUANG LAB</span>
-                  </button>
-
-                  <a
-                    href={WSA_PDF_URL}
-                    download="Jadwal-Ujian-Kelas-Industri-TikTok-Shop-by-Tokopedia-4-Des-2026.pdf"
-                    className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-4 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider shadow-lg transition-all active:scale-95 touch-manipulation"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>UNDUH PDF RESMI</span>
-                  </a>
-                </div>
-              </div>
-            </header>
-
-            <div className="p-4 sm:p-6 md:p-10 lg:p-12 space-y-8">
-              {/* 4 Summary Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div className="bg-pink-50/80 border border-pink-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center mb-3 shadow-md shadow-pink-500/20">
-                      <Calendar className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-pink-700 block">Hari &amp; Tanggal Ujian</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">Jumat, 4 Des 2026</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Peserta wajib hadir 15 menit sebelum sesi dimulai mengenakan seragam rapi.
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-pink-200/60 text-[11px] font-bold text-pink-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-pink-600" />
-                    <span>Berbasis Komputer</span>
-                  </div>
-                </div>
-
-                <div className="bg-blue-50/80 border border-blue-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-md shadow-blue-500/20">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 block">Pembagian 3 Sesi</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">08.30 – 11.30 WIB</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Sesi 1 (08.30–09.30), Sesi 2 (09.30–10.30), dan Sesi 3 (10.30–11.30 WIB).
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-blue-200/60 text-[11px] font-bold text-blue-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Durasi 60 Menit / Sesi</span>
-                  </div>
-                </div>
-
-                <div className="bg-indigo-50/80 border border-indigo-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-3 shadow-md shadow-indigo-500/20">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-700 block">Lokasi Ruangan Ujian</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">Lab 1 – Lab 4 DKV</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Menggunakan fasilitas komputer di Lab 1 DKV, Lab 2 DKV, Lab 3 DKV &amp; Lab 4 DKV.
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-indigo-200/60 text-[11px] font-bold text-indigo-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>Kapasitas 15 Siswa/Lab</span>
-                  </div>
-                </div>
-
-                <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">Total Peserta Resmi</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">100 Siswa (7 Hal.)</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Peserta dari kelas XI.MK, XI.MO, XI.TL, XI.DKV, X.DKV, dan X.TL.
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-emerald-200/60 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>7 Lembar Jadwal Slider</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Navigation Tabs inside TikTok Shop by Tokopedia Section */}
-              <div id="wsa-tab-content" className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b border-slate-200 scroll-mt-24">
-                <button
-                  type="button"
-                  onClick={() => setWsaActiveTab('slider')}
-                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
-                    wsaActiveTab === 'slider'
-                      ? 'border-pink-600 text-pink-700 bg-pink-50/60 rounded-t-xl'
-                      : 'border-transparent text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  🖼️ Slide Slider Jadwal (7 Lembar • Bisa Zoom)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWsaActiveTab('peserta')}
-                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
-                    wsaActiveTab === 'peserta'
-                      ? 'border-blue-600 text-blue-700 bg-blue-50/60 rounded-t-xl'
-                      : 'border-transparent text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  🔎 Cari Nama 100 Peserta &amp; Ruang Lab (HP)
-                </button>
-              </div>
-
-              {/* TAB 1: ZOOMABLE 7-PAGE SLIDE SLIDER */}
-              {wsaActiveTab === 'slider' && (
-                <div className="space-y-5">
-                  {/* Slide Header & Actions */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-slate-900 text-white rounded-2xl border border-slate-800">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="bg-pink-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                          {wsaSlides[wsaSelectedSlide].pageLabel}
-                        </span>
-                        <span className="bg-blue-500/20 text-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-blue-400/30">
-                          {wsaSlides[wsaSelectedSlide].sesi} • {wsaSlides[wsaSelectedSlide].waktu}
-                        </span>
-                        <span className="bg-emerald-500/20 text-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-emerald-400/30">
-                          {wsaSlides[wsaSelectedSlide].lab} ({wsaSlides[wsaSelectedSlide].totalSiswa} Siswa)
-                        </span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-black text-white leading-snug">
-                        {wsaSlides[wsaSelectedSlide].title}
-                      </h3>
-                      <p className="text-xs text-slate-300 font-medium">
-                        {wsaSlides[wsaSelectedSlide].subtitle}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleZoom(
-                            wsaSlides[wsaSelectedSlide].imageUrl,
-                            `${wsaSlides[wsaSelectedSlide].pageLabel} • ${wsaSlides[wsaSelectedSlide].title}`,
-                            wsaGalleryItems,
-                            wsaSelectedSlide
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 bg-pink-500 hover:bg-pink-400 text-white font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
-                      >
-                        <ZoomIn className="w-3.5 h-3.5" />
-                        <span>Zoom</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handlePrintImage(
-                            wsaSlides[wsaSelectedSlide].imageUrl,
-                            wsaSlides[wsaSelectedSlide].title
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
-                      >
-                        <Printer className="w-3.5 h-3.5" />
-                        <span>Cetak</span>
-                      </button>
-
-                      <a
-                        href={wsaSlides[wsaSelectedSlide].imageUrl}
-                        download={wsaSlides[wsaSelectedSlide].downloadName}
-                        className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 cursor-pointer touch-manipulation"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Unduh</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Mobile Select Dropdown + Slide Strip Pills */}
-                  <div className="space-y-2.5">
-                    <div className="sm:hidden">
-                      <label htmlFor="wsa-mobile-slide" className="text-[11px] font-black uppercase tracking-wider text-slate-500 block mb-1">
-                        Pilih Halaman Slide Jadwal (1–7):
-                      </label>
-                      <select
-                        id="wsa-mobile-slide"
-                        value={wsaSelectedSlide}
-                        onChange={(e) => {
-                          setWsaSelectedSlide(Number(e.target.value));
-                          setWsaInSliderZoom(1);
-                        }}
-                        className="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-500"
-                      >
-                        {wsaSlides.map((slide, idx) => (
-                          <option key={slide.id} value={idx}>
-                            {slide.pageLabel} — {slide.sesi} ({slide.lab} • {slide.totalSiswa} Siswa)
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-                      {wsaSlides.map((slide, idx) => (
-                        <button
-                          key={slide.id}
-                          type="button"
-                          onClick={() => {
-                            setWsaSelectedSlide(idx);
-                            setWsaInSliderZoom(1);
-                          }}
-                          className={`px-3.5 py-2.5 rounded-xl border text-left transition-all shrink-0 cursor-pointer touch-manipulation ${
-                            wsaSelectedSlide === idx
-                              ? 'bg-pink-600 text-white border-pink-600 shadow-md shadow-pink-500/20'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-pink-300 hover:bg-pink-50/40'
-                          }`}
-                        >
-                          <div className="text-[10px] font-black uppercase tracking-wider opacity-90">
-                            Hal. {slide.page} • {slide.sesi}
-                          </div>
-                          <div className="text-xs font-black mt-0.5 whitespace-nowrap">
-                            {slide.lab} ({slide.totalSiswa})
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Inline Zoom Controls */}
-                  <div className="flex flex-wrap items-center justify-between text-xs bg-slate-100 p-2.5 rounded-xl border border-slate-200 text-slate-700 gap-2">
-                    <div className="flex items-center gap-1.5 font-bold flex-wrap">
-                      <span className="text-slate-500">Kontrol Zoom:</span>
-                      <button
-                        type="button"
-                        onClick={() => setWsaInSliderZoom((prev) => Math.max(0.8, Number((prev - 0.25).toFixed(2))))}
-                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
-                      >
-                        - Zoom
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setWsaInSliderZoom(1)}
-                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
-                      >
-                        {Math.round(wsaInSliderZoom * 100)}% (Reset)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setWsaInSliderZoom((prev) => Math.min(2.6, Number((prev + 0.25).toFixed(2))))}
-                        className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black shadow-xs cursor-pointer active:scale-95 touch-manipulation"
-                      >
-                        + Zoom
-                      </button>
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-medium">
-                      💡 Ketuk 2x gambar untuk zoom cepat di HP atau geser slide dengan tombol kiri/kanan
-                    </div>
-                  </div>
-
-                  {/* Interactive Slide Slider Stage */}
-                  <div
-                    className="relative bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-800 select-none"
-                    onDoubleClick={() => setWsaInSliderZoom((prev) => (prev === 1 ? 1.8 : 1))}
-                  >
-                    <div className="min-h-[280px] sm:min-h-[420px] max-h-[82vh] overflow-auto flex items-start justify-center p-2 sm:p-5 bg-slate-900/95 cursor-grab active:cursor-grabbing">
-                      <img
-                        src={wsaSlides[wsaSelectedSlide].imageUrl}
-                        alt={`Jadwal Ujian TikTok Shop by Tokopedia ${wsaSlides[wsaSelectedSlide].pageLabel} ${wsaSlides[wsaSelectedSlide].title}`}
-                        style={{
-                          transform: `scale(${wsaInSliderZoom})`,
-                          transformOrigin: 'top center',
-                        }}
-                        className="w-full max-w-3xl h-auto object-contain transition-transform duration-200 shadow-2xl rounded-xl bg-white"
-                        loading="eager"
-                        decoding="async"
-                      />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWsaSelectedSlide((prev) => (prev === 0 ? wsaSlides.length - 1 : prev - 1));
-                        setWsaInSliderZoom(1);
-                      }}
-                      className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-pink-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/15"
-                      aria-label="Slide Jadwal Sebelumnya"
-                    >
-                      <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWsaSelectedSlide((prev) => (prev === wsaSlides.length - 1 ? 0 : prev + 1));
-                        setWsaInSliderZoom(1);
-                      }}
-                      className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-pink-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/15"
-                      aria-label="Slide Jadwal Selanjutnya"
-                    >
-                      <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                    </button>
-                  </div>
-
-                  {/* Bottom Slider Footer: Prev / Dots / Next */}
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWsaSelectedSlide((prev) => (prev === 0 ? wsaSlides.length - 1 : prev - 1));
-                        setWsaInSliderZoom(1);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-black uppercase tracking-wider transition cursor-pointer active:scale-95 touch-manipulation"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span>Prev</span>
-                    </button>
-
-                    <div className="flex items-center gap-1.5" role="tablist" aria-label="Navigasi Slide Halaman">
-                      {wsaSlides.map((slide, idx) => (
-                        <button
-                          key={slide.id}
-                          type="button"
-                          onClick={() => {
-                            setWsaSelectedSlide(idx);
-                            setWsaInSliderZoom(1);
-                          }}
-                          aria-label={`Buka ${slide.pageLabel}`}
-                          className={`h-2.5 rounded-full transition-all cursor-pointer touch-manipulation ${
-                            wsaSelectedSlide === idx
-                              ? 'w-7 bg-pink-600'
-                              : 'w-2.5 bg-slate-300 hover:bg-pink-400'
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWsaSelectedSlide((prev) => (prev === wsaSlides.length - 1 ? 0 : prev + 1));
-                        setWsaInSliderZoom(1);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-black uppercase tracking-wider transition cursor-pointer active:scale-95 touch-manipulation"
-                    >
-                      <span>Next</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 2: SMARTPHONE-FRIENDLY SEARCHABLE PARTICIPANT DIRECTORY */}
-              {wsaActiveTab === 'peserta' && (
-                <div className="space-y-5">
-                  <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
-                    {/* Search Input */}
-                    <div className="relative">
-                      <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="search"
-                        value={wsaSearchQuery}
-                        onChange={(e) => setWsaSearchQuery(e.target.value)}
-                        placeholder="Ketik nama siswa atau kelas (mis: Ahmad, XI.DKV, XI.MO, XI.TL)..."
-                        className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium"
-                      />
-                    </div>
-
-                    {/* Session & Lab Filters */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div>
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-2">
-                          <Filter className="w-3.5 h-3.5 text-pink-600" />
-                          Filter Sesi Ujian
-                        </span>
-                        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                          {(['Semua', 'Sesi 1', 'Sesi 2', 'Sesi 3'] as const).map((sesiOpt) => (
-                            <button
-                              key={sesiOpt}
-                              type="button"
-                              onClick={() => setWsaSessionFilter(sesiOpt)}
-                              className={`px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap shrink-0 cursor-pointer touch-manipulation border transition ${
-                                wsaSessionFilter === sesiOpt
-                                  ? 'bg-pink-600 text-white border-pink-600 shadow-sm'
-                                  : 'bg-white text-slate-700 border-slate-200 hover:bg-pink-50'
-                              }`}
-                            >
-                              {sesiOpt}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-2">
-                          <MapPin className="w-3.5 h-3.5 text-blue-600" />
-                          Filter Ruangan Lab
-                        </span>
-                        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                          {['Semua', 'LAB 1 DKV', 'Lab 2 DKV', 'Lab 3 DKV', 'Lab 4 DKV'].map((labOpt) => (
-                            <button
-                              key={labOpt}
-                              type="button"
-                              onClick={() => setWsaLabFilter(labOpt)}
-                              className={`px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap shrink-0 cursor-pointer touch-manipulation border transition ${
-                                wsaLabFilter === labOpt
-                                  ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                                  : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
-                              }`}
-                            >
-                              {labOpt}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Result Count */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <span className="text-xs sm:text-sm font-black text-slate-800">
-                      Menampilkan {filteredWsaStudents.length} dari {wsaStudents.length} Peserta
-                    </span>
-                    {(wsaSearchQuery || wsaSessionFilter !== 'Semua' || wsaLabFilter !== 'Semua') && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWsaSearchQuery('');
-                          setWsaSessionFilter('Semua');
-                          setWsaLabFilter('Semua');
-                        }}
-                        className="text-xs font-bold text-pink-600 hover:underline cursor-pointer"
-                      >
-                        Reset Filter
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Responsive Student Cards Grid */}
-                  {filteredWsaStudents.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1">
-                      {filteredWsaStudents.map((student, idx) => (
-                        <div
-                          key={`${student.page}-${student.no}-${idx}`}
-                          className="bg-slate-50 hover:bg-white p-4 rounded-2xl border border-slate-200 hover:border-pink-300 shadow-xs transition flex flex-col justify-between gap-3"
-                        >
-                          <div className="space-y-1.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-[10px] font-black uppercase tracking-wider bg-slate-900 text-white px-2 py-0.5 rounded-md">
-                                Hal. {student.page} • No. {student.no}
-                              </span>
-                              <span className="text-[11px] font-black bg-pink-100 text-pink-800 px-2.5 py-0.5 rounded-full">
-                                {student.kelas}
-                              </span>
-                            </div>
-                            <h4 className="font-black text-sm text-slate-900 leading-snug">
-                              {student.name}
-                            </h4>
-                            <p className="text-xs text-slate-600 font-semibold">
-                              {student.sesi} ({student.waktu}) • <span className="text-blue-700 font-black">{student.lab}</span>
-                            </p>
-                          </div>
-
-                          <div className="flex items-center gap-2 pt-2 border-t border-slate-200/80">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setWsaSelectedSlide(student.page - 1);
-                                setWsaInSliderZoom(1);
-                                setWsaActiveTab('slider');
-                              }}
-                              className="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-pink-50 border border-slate-200 text-slate-800 text-[11px] font-black uppercase tracking-wider cursor-pointer touch-manipulation transition"
-                            >
-                              Lihat Slide Hal. {student.page}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const slideIdx = student.page - 1;
-                                handleZoom(
-                                  wsaSlides[slideIdx].imageUrl,
-                                  `${wsaSlides[slideIdx].pageLabel} • ${wsaSlides[slideIdx].title}`,
-                                  wsaGalleryItems,
-                                  slideIdx
-                                );
-                              }}
-                              className="py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-[11px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer touch-manipulation transition"
-                            >
-                              <ZoomIn className="w-3.5 h-3.5" />
-                              <span>Zoom</span>
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center space-y-2">
-                      <Search className="w-8 h-8 text-slate-300 mx-auto" />
-                      <p className="text-sm font-black text-slate-700">Peserta tidak ditemukan</p>
-                      <p className="text-xs text-slate-500">Coba ubah kata kunci pencarian atau reset filter sesi &amp; lab.</p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </article>
-
-          {/* =========================================================================
-              FEATURED SECTION 2: SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027 (7 - 11 DESEMBER 2026)
+              FEATURED SECTION 1 (TOP): SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027 (7 - 11 DESEMBER 2026)
              ========================================================================= */}
           <article id="sas-ganjil" className="bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border border-amber-200/80 scroll-mt-24">
             <header className="bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#9a3412] p-6 md:p-12 text-white relative overflow-hidden">
@@ -935,27 +352,50 @@ const News: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2 md:gap-3">
                   <span className="bg-amber-400 text-slate-950 font-black px-3.5 py-1 rounded-full text-[11px] md:text-xs uppercase tracking-widest shadow-md flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 fill-current" />
-                    <span>INFO TERBARU • SAS GANJIL TA 2026/2027</span>
+                    <span>UPDATE PANDUAN UJIAN ONLINE • SAS GANJIL TA 2026/2027</span>
                   </span>
                   <span className="bg-emerald-500/20 backdrop-blur-md text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-emerald-300" />
                     <span>7 – 11 DESEMBER 2026</span>
                   </span>
                   <span className="bg-white/15 backdrop-blur-md text-amber-100 border border-white/20 px-3 py-1 rounded-full text-[11px] md:text-xs font-bold flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-amber-300" />
-                    <span>KELAS X, XI &amp; XII (13 KELAS)</span>
+                    <Smartphone className="w-3.5 h-3.5 text-amber-300" />
+                    <span>ANDROID EXAMBROWSER &amp; iOS SEB</span>
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
                   SUMATIF AKHIR SEMESTER (SAS) GANJIL TA 2026/2027
-                </h2>
+                </h1>
 
                 <p className="text-amber-50/90 leading-relaxed text-sm md:text-base lg:text-lg max-w-3xl font-medium">
-                  Pelaksanaan <strong>Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027</strong> SMK Tanjung Priok 1 Jakarta Utara diselenggarakan pada hari <strong>Senin s.d. Jumat, tanggal 7 – 11 Desember 2026</strong> untuk seluruh peserta didik Kelas X, XI, dan XII beserta <strong>22 Guru Pengawas Ruang</strong> dan <strong>79 Mata Pelajaran Diujikan</strong>.
+                  Pelaksanaan <strong>Sumatif Akhir Semester (SAS / PAS) Ganjil TA 2026/2027</strong> tanggal <strong>7 – 11 Desember 2026</strong> dilaksanakan <strong>berbasis aplikasi ujian online</strong> (<em>SMK TP1 Exambrowser</em> di Android &amp; <em>SafeExamBrowser</em> di iPhone) disertai pengisian <strong>LJK</strong>. Cek panduan lengkap aplikasi, jadwal 13 kelas, 22 Pengawas, dan 79 Mapel di bawah ini.
                 </p>
 
                 <div className="pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSasActiveTab('panduan');
+                      setTimeout(() => {
+                        document.getElementById('sas-tab-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 60);
+                    }}
+                    className="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
+                  >
+                    <Smartphone className="w-4 h-4" />
+                    <span>PANDUAN UJIAN ONLINE</span>
+                  </button>
+
+                  <a
+                    href={SAS_PANDUAN_PDF_URL}
+                    download="PANDUAN-UJIAN-PAS-SAS-GANJIL-2026-SMK-TANJUNG-PRIOK-1.pdf"
+                    className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 touch-manipulation"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>UNDUH PDF PANDUAN</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => {
@@ -963,23 +403,10 @@ const News: React.FC = () => {
                       setSasSelectedSlide(0);
                       handleZoom(sasAttachments[0].imageUrl);
                     }}
-                    className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                    <span>ZOOM JADWAL SAS (HAL. 1)</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSasActiveTab('dokumen');
-                      setSasSelectedSlide(1);
-                      handleZoom(sasAttachments[1].imageUrl);
-                    }}
                     className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
                   >
-                    <Users className="w-4 h-4" />
-                    <span>ZOOM KODE PENGAWAS &amp; MAPEL (HAL. 2)</span>
+                    <ZoomIn className="w-4 h-4" />
+                    <span>ZOOM JADWAL SAS</span>
                   </button>
 
                   <Link
@@ -996,20 +423,37 @@ const News: React.FC = () => {
             <div className="p-4 sm:p-6 md:p-10 lg:p-12 space-y-8">
               {/* 4 Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
+                      <Smartphone className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">Sistem Ujian Online</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">Exambrowser &amp; SEB</h4>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Wajib pakai <strong>SMK TP1 Exambrowser</strong> (Android) atau <strong>SafeExamBrowser</strong> (iOS) + isi kertas LJK.
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2 border-t border-emerald-200/60 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Baterai Wajib &gt; 70%</span>
+                  </div>
+                </div>
+
                 <div className="bg-amber-50/80 border border-amber-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-3 shadow-md shadow-amber-500/20">
                       <Calendar className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 block">Tanggal Pelaksanaan</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 block">Tanggal &amp; Durasi</span>
                     <h4 className="text-base font-black text-slate-900 mt-1">7 – 11 Des 2026</h4>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Senin s.d. Jumat (5 hari penuh ujian semester ganjil untuk seluruh kelas).
+                      Durasi <strong>90 Menit</strong>/mapel dengan batas minimal pengerjaan <strong>60 Menit</strong> sebelum selesai.
                     </p>
                   </div>
                   <div className="mt-3 pt-2 border-t border-amber-200/60 text-[11px] font-bold text-amber-800 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Hari 1 – Hari 5</span>
+                    <span>Senin – Jumat (5 Hari)</span>
                   </div>
                 </div>
 
@@ -1026,47 +470,41 @@ const News: React.FC = () => {
                   </div>
                   <div className="mt-3 pt-2 border-t border-indigo-200/60 text-[11px] font-bold text-indigo-800 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>3 Sesi Aktif / Hari</span>
+                    <span>13 Rombel (X, XI, XII)</span>
                   </div>
                 </div>
 
                 <div className="bg-blue-50/80 border border-blue-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-md shadow-blue-500/20">
-                      <GraduationCap className="w-5 h-5" />
+                      <UserCheck className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 block">Kelas Peserta</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">13 Rombel (X–XII)</h4>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 block">Pengawas &amp; Bantuan</span>
+                    <h4 className="text-base font-black text-slate-900 mt-1">22 Guru &amp; 79 Mapel</h4>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Program Keahlian DKV, Pemesinan Kapal (MK), Otomotif (MO), dan Logistik (TL).
+                      Izin keluar aplikasi diberikan pengawas. Bantuan teknis: <strong>Rizal, Pak Elang, Bu Reni</strong>.
                     </p>
                   </div>
                   <div className="mt-3 pt-2 border-t border-blue-200/60 text-[11px] font-bold text-blue-800 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Kelas X, XI &amp; XII</span>
-                  </div>
-                </div>
-
-                <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 sm:p-5 rounded-2xl flex flex-col justify-between">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-md shadow-emerald-500/20">
-                      <UserCheck className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">Pengawas &amp; Mapel</span>
-                    <h4 className="text-base font-black text-slate-900 mt-1">22 Guru &amp; 79 Mapel</h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Kode Pengawas (01–22) dan Daftar Kode Mata Pelajaran (01–79) terlampir resmi.
-                    </p>
-                  </div>
-                  <div className="mt-3 pt-2 border-t border-emerald-200/60 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Lampiran 2 Halaman</span>
+                    <span>Panduan &amp; Jadwal Lengkap</span>
                   </div>
                 </div>
               </div>
 
               {/* Navigation Tabs inside SAS Ganjil */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b border-slate-200">
+              <div id="sas-tab-content" className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar border-b border-slate-200 scroll-mt-24">
+                <button
+                  type="button"
+                  onClick={() => setSasActiveTab('panduan')}
+                  className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
+                    sasActiveTab === 'panduan'
+                      ? 'border-emerald-600 text-emerald-700 bg-emerald-50/70 rounded-t-xl'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  📱 Panduan Ujian Online (App)
+                </button>
                 <button
                   type="button"
                   onClick={() => setSasActiveTab('dokumen')}
@@ -1087,20 +525,545 @@ const News: React.FC = () => {
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  📱 Cek Jadwal Per Kelas (HP)
+                  🗓️ Cek Jadwal Per Kelas (HP)
                 </button>
                 <button
                   type="button"
                   onClick={() => setSasActiveTab('kode')}
                   className={`px-4 py-3 text-xs sm:text-sm font-black uppercase tracking-wider border-b-4 transition-all whitespace-nowrap cursor-pointer touch-manipulation ${
                     sasActiveTab === 'kode'
-                      ? 'border-emerald-600 text-emerald-700 bg-emerald-50/60 rounded-t-xl'
+                      ? 'border-blue-600 text-blue-700 bg-blue-50/60 rounded-t-xl'
                       : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
                   🔎 Cari Kode Pengawas &amp; Mapel
                 </button>
               </div>
+
+              {/* TAB 0: PANDUAN UJIAN ONLINE BERBASIS APLIKASI (MOBILE-FIRST & ZOOMABLE SLIDE) */}
+              {sasActiveTab === 'panduan' && (
+                <div className="space-y-6">
+                  {/* Top Quick Bar: Unduh APK Android, Unduh PDF & Toggle View Mode */}
+                  <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white p-4 sm:p-5 rounded-2xl border border-emerald-700/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg">
+                    <div className="space-y-1">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Dokumen Resmi Panitia PAS/SAS Ganjil 2026</span>
+                      </span>
+                      <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                        Panduan Pengerjaan Ujian Berbasis Aplikasi (7–11 Des 2026)
+                      </h3>
+                      <p className="text-xs text-emerald-100/85 font-medium">
+                        Ikuti 4 langkah mudah di bawah ini agar ujian di HP Android atau iPhone berjalan lancar tanpa kendala.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <a
+                        href={SAS_ANDROID_APK_DRIVE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 touch-manipulation"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Unduh APK Android</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+
+                      <a
+                        href={SAS_PANDUAN_PDF_URL}
+                        download="PANDUAN-UJIAN-PAS-2026-UNTUK-SISWA.pdf"
+                        className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 touch-manipulation"
+                      >
+                        <FileText className="w-3.5 h-3.5 text-amber-300" />
+                        <span>PDF Panduan (7 Hal.)</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleZoom(
+                            sasPanduanSlides[sasPanduanSlideIdx].imageUrl,
+                            `${sasPanduanSlides[sasPanduanSlideIdx].pageLabel} • ${sasPanduanSlides[sasPanduanSlideIdx].title}`,
+                            sasPanduanGalleryItems,
+                            sasPanduanSlideIdx
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>Zoom Slide</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Mode Switcher: Ringkasan Interaktif (Cepat di HP) vs Slide Panduan (7 Halaman Asli) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+                    <div className="grid grid-cols-2 gap-1.5 w-full sm:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => setSasPanduanViewMode('ringkasan')}
+                        className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer touch-manipulation ${
+                          sasPanduanViewMode === 'ringkasan'
+                            ? 'bg-emerald-600 text-white shadow-sm'
+                            : 'bg-white text-slate-700 hover:bg-emerald-50'
+                        }`}
+                      >
+                        📋 Panduan Ringkas (HP)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSasPanduanViewMode('slide')}
+                        className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer touch-manipulation ${
+                          sasPanduanViewMode === 'slide'
+                            ? 'bg-emerald-600 text-white shadow-sm'
+                            : 'bg-white text-slate-700 hover:bg-emerald-50'
+                        }`}
+                      >
+                        🖼️ Slide Dokumen (7 Hal.)
+                      </button>
+                    </div>
+                    <span className="text-[11px] text-slate-500 font-semibold px-2 hidden sm:inline">
+                      💡 Pilih &quot;Panduan Ringkas&quot; untuk baca cepat atau &quot;Slide Dokumen&quot; untuk gambar asli PDF
+                    </span>
+                  </div>
+
+                  {sasPanduanViewMode === 'ringkasan' ? (
+                    <div className="space-y-5">
+                      {/* 4 Step Pills (Mobile Horizontal Scrollable) */}
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        {[
+                          { id: 'unduh', num: '1', label: 'Unduh & Instal', sub: 'Android & iOS' },
+                          { id: 'peringatan', num: '2', label: 'Persiapan & Peringatan', sub: 'Baterai & Alarm' },
+                          { id: 'login', num: '3', label: 'Login & Kendala', sub: 'Diblokir / Lobby' },
+                          { id: 'tatib', num: '4', label: 'Tata Tertib Ujian', sub: 'LJK • 90/60 Mnt' },
+                        ].map((step) => (
+                          <button
+                            key={step.id}
+                            type="button"
+                            onClick={() => setSasPanduanStep(step.id as 'unduh' | 'peringatan' | 'login' | 'tatib')}
+                            className={`p-3 sm:p-3.5 rounded-2xl border text-left transition-all cursor-pointer touch-manipulation flex items-center gap-3 ${
+                              sasPanduanStep === step.id
+                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
+                                : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40'
+                            }`}
+                          >
+                            <span className={`w-8 h-8 rounded-xl font-black text-sm flex items-center justify-center shrink-0 ${
+                              sasPanduanStep === step.id ? 'bg-white text-emerald-700' : 'bg-emerald-100 text-emerald-800'
+                            }`}>
+                              {step.num}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-xs font-black leading-tight truncate">{step.label}</div>
+                              <div className={`text-[10px] font-semibold mt-0.5 truncate ${
+                                sasPanduanStep === step.id ? 'text-emerald-100' : 'text-slate-500'
+                              }`}>
+                                {step.sub}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+
+                      {/* STEP 1: UNDUH & INSTAL APLIKASI */}
+                      {sasPanduanStep === 'unduh' && (
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {/* Android Card */}
+                            <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 space-y-4">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="bg-emerald-600 text-white text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                                  Pengguna Android
+                                </span>
+                                <span className="text-xs font-bold text-emerald-800">SMK TP1 Exambrowser</span>
+                              </div>
+                              <ol className="space-y-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                                <li className="flex items-start gap-2.5">
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                  <span>Klik link Google Drive resmi yang dibagikan sekolah di bawah ini.</span>
+                                </li>
+                                <li className="flex items-start gap-2.5">
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                  <span>Buka file APK yang terunduh. Jika muncul peringatan <em>&quot;File ini mungkin berbahaya&quot;</em>, ketuk <strong>&quot;Buka file&quot;</strong>.</span>
+                                </li>
+                                <li className="flex items-start gap-2.5">
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                  <span>Izinkan instalasi aplikasi dari sumber ini pada pengaturan HP Anda.</span>
+                                </li>
+                                <li className="flex items-start gap-2.5">
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                  <span>Tekan <strong>Instal</strong> hingga aplikasi <em>SMK TP1 Exambrowser</em> terpasang.</span>
+                                </li>
+                              </ol>
+                              <a
+                                href={SAS_ANDROID_APK_DRIVE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-3 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 touch-manipulation"
+                              >
+                                <Download className="w-4 h-4" />
+                                <span>Buka Google Drive APK Ujian</span>
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            </div>
+
+                            {/* iPhone / iOS Card */}
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+                              <div className="space-y-4">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="bg-slate-900 text-white text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                                    Pengguna iPhone / iOS
+                                  </span>
+                                  <span className="text-xs font-bold text-slate-700">SafeExamBrowser</span>
+                                </div>
+                                <ol className="space-y-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                                  <li className="flex items-start gap-2.5">
+                                    <span className="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Buka <strong>App Store</strong> di iPhone Anda.</span>
+                                  </li>
+                                  <li className="flex items-start gap-2.5">
+                                    <span className="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Cari aplikasi bernama <strong>SafeExamBrowser</strong>.</span>
+                                  </li>
+                                  <li className="flex items-start gap-2.5">
+                                    <span className="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Tekan <strong>Instal / Dapatkan</strong> dan tunggu hingga selesai terpasang.</span>
+                                  </li>
+                                </ol>
+                              </div>
+                              <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 font-medium leading-relaxed">
+                                <strong className="block font-black text-blue-950 mb-0.5">Catatan Keamanan Aplikasi:</strong>
+                                Aplikasi ujian 100% aman dan tidak membagikan data sensitif HP siswa. Peringatan keamanan pada Android hanya muncul karena file diinstal langsung di luar Google Play Store.
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* STEP 2: PERINGATAN SEBELUM MEMBUKA APLIKASI */}
+                      {sasPanduanStep === 'peringatan' && (
+                        <div className="space-y-4">
+                          <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-3">
+                            <h4 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                              <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                              <span>4 Peringatan Wajib Sebelum Membuka Aplikasi Ujian</span>
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 font-medium">
+                              <div className="bg-white p-3.5 rounded-xl border border-amber-200/70 flex items-start gap-2.5">
+                                <span className="w-6 h-6 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">1</span>
+                                <span>Pastikan baterai HP <strong>&gt; 70%</strong> dan koneksi internet stabil serta aktif sebelum ujian dimulai.</span>
+                              </div>
+                              <div className="bg-white p-3.5 rounded-xl border border-amber-200/70 flex items-start gap-2.5">
+                                <span className="w-6 h-6 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">2</span>
+                                <span>Matikan fitur <strong>Mode Baca (Reading Mode)</strong> pada HP jika sedang aktif agar soal tampil sempurna.</span>
+                              </div>
+                              <div className="bg-white p-3.5 rounded-xl border border-amber-200/70 flex items-start gap-2.5">
+                                <span className="w-6 h-6 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">3</span>
+                                <span>Matikan semua izin <strong>&quot;Tampilkan di atas aplikasi lain&quot;</strong> (opsional, jika muncul kendala saat login).</span>
+                              </div>
+                              <div className="bg-white p-3.5 rounded-xl border border-amber-200/70 flex items-start gap-2.5">
+                                <span className="w-6 h-6 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">4</span>
+                                <span><strong>Dilarang mematikan HP atau keluar layar</strong> (Home, Back, Recent Apps, Split-Screen, Screenshot) &amp; aktifkan mode Jangan Ganggu (DND).</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-5 space-y-2">
+                              <h5 className="font-black text-rose-900 text-sm flex items-center gap-2">
+                                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                                <span>Jika Terdeteksi Pelanggaran (Layar Merah &amp; Berdering)</span>
+                              </h5>
+                              <p className="text-xs sm:text-sm text-rose-900/90 leading-relaxed font-medium">
+                                Keluar aplikasi atau melepas sematan layar memicu sistem <strong>Lock Task (Layar Merah + Alarm volume maksimal)</strong> dan logout otomatis. Tetap tenang dan <strong>segera laporkan kepada Pengawas Ruangan</strong> untuk membuka kunci (<em>BUKA KUNCI PENGAWAS</em>).
+                              </p>
+                            </div>
+
+                            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 space-y-2.5">
+                              <h5 className="font-black text-blue-950 text-sm flex items-center gap-2">
+                                <PhoneCall className="w-4 h-4 text-blue-600 shrink-0" />
+                                <span>Kontak Bantuan Teknis Apabila Terkendala</span>
+                              </h5>
+                              <p className="text-xs text-blue-900 font-medium">
+                                Jika aplikasi masih bermasalah saat persiapan atau di ruang ujian, segera hubungi tim teknis berikut:
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                <span className="bg-white border border-blue-200 text-blue-900 font-black text-xs px-3 py-1.5 rounded-xl">1. Rizal (Studio)</span>
+                                <span className="bg-white border border-blue-200 text-blue-900 font-black text-xs px-3 py-1.5 rounded-xl">2. Pak Elang (Wakil)</span>
+                                <span className="bg-white border border-blue-200 text-blue-900 font-black text-xs px-3 py-1.5 rounded-xl">3. Bu Reni (Wakil)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* STEP 3: CARA MEMULAI, LOGIN & SOLUSI KENDALA */}
+                      {sasPanduanStep === 'login' && (
+                        <div className="space-y-4">
+                          {/* Mulai Ujian Android vs iPhone */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+                              <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                                Cara Mulai Ujian • Android
+                              </span>
+                              <h5 className="font-black text-slate-900 text-sm">SMK TP1 Exambrowser</h5>
+                              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                                Buka aplikasi ujian &rarr; Pastikan status <em>Pemeriksaan Keamanan Perangkat</em> aman &rarr; Centang persetujuan tata tertib &rarr; Klik tombol <strong>Mulai Ujian</strong>.
+                              </p>
+                            </div>
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+                              <span className="text-[10px] font-black uppercase tracking-wider bg-slate-900 text-white px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                                <QrCode className="w-3 h-3" />
+                                Cara Mulai Ujian • iPhone / iOS
+                              </span>
+                              <h5 className="font-black text-slate-900 text-sm">SafeExamBrowser (SEB)</h5>
+                              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                                Buka aplikasi <strong>SafeExamBrowser</strong> &rarr; Pilih menu <strong>Scan Barcode / QR Code</strong> &rarr; Scan barcode ujian yang telah diberikan oleh pengawas/panitia.
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Cara Login */}
+                          <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="space-y-1.5">
+                              <h5 className="font-black text-indigo-950 text-sm sm:text-base flex items-center gap-2">
+                                <KeyRound className="w-4 h-4 text-indigo-600 shrink-0" />
+                                <span>Cara Login ke Portal Ujian</span>
+                              </h5>
+                              <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                                Masukkan <strong>No. Ujian</strong> pada kolom <em>Nomor ujian</em> dan <strong>Password</strong> yang tertera pada <strong>Kartu Login Peserta PAS Ganjil 2026</strong>, lalu klik <strong>Masuk ke portal ujian</strong>.
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleZoom(
+                                  sasPanduanSlides[4].imageUrl,
+                                  `${sasPanduanSlides[4].pageLabel} • ${sasPanduanSlides[4].title}`,
+                                  sasPanduanGalleryItems,
+                                  4
+                                )
+                              }
+                              className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider shrink-0 cursor-pointer active:scale-95 touch-manipulation"
+                            >
+                              <ZoomIn className="w-3.5 h-3.5" />
+                              <span>Lihat Contoh Kartu</span>
+                            </button>
+                          </div>
+
+                          {/* Solusi 2 Kendala Login */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="bg-rose-50/80 border border-rose-200 rounded-2xl p-5 space-y-2">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded-full">
+                                Kendala 1 • Akun Diblokir
+                              </span>
+                              <h5 className="font-black text-rose-950 text-sm">
+                                Pesan: &quot;Akun Anda diblokir (Alasan: Administrasi belum selesai)&quot;
+                              </h5>
+                              <p className="text-xs sm:text-sm text-rose-900/90 leading-relaxed font-medium">
+                                Peserta tidak dapat mengikuti ujian sebelum administrasi diselesaikan. <strong>Segera hubungi Tata Usaha (TU) dan Wali Kelas (Walas)</strong> untuk penyelesaian agar akun dapat dibuka kembali.
+                              </p>
+                            </div>
+
+                            <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 space-y-2">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-amber-600 text-white px-2.5 py-0.5 rounded-full">
+                                Kendala 2 • Terdeteksi Mode Lobby
+                              </span>
+                              <h5 className="font-black text-amber-950 text-sm">
+                                Pesan: &quot;Mode Lobby Saja (Browser Tidak Diizinkan Ujian)&quot;
+                              </h5>
+                              <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed font-medium">
+                                Terjadi jika membuka portal lewat browser biasa atau aplikasi versi lama. Peserta wajib <strong>menginstal versi terbaru</strong> aplikasi <em>SMK TP1 Exambrowser</em> / <em>SafeExamBrowser</em> dari tautan resmi sekolah.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* STEP 4: TATA TERTIB PELAKSANAAN UJIAN */}
+                      {sasPanduanStep === 'tatib' && (
+                        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="font-black text-slate-900 text-sm sm:text-base">
+                              9 Poin Tata Tertib Pelaksanaan Ujian PAS / SAS Ganjil 2026
+                            </h4>
+                            <span className="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                              Durasi 90 Menit • Min. 60 Menit • Aplikasi + LJK
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {[
+                              'Login ke dalam aplikasi ujian untuk membuka mata pelajaran yang sedang berlangsung.',
+                              'Peserta ujian menerima kertas Lembar Jawaban Komputer (LJK) dari pengawas ruang.',
+                              'Baca soal dengan saksama; jika ada kendala soal atau aplikasi, segera lapor kepada pengawas.',
+                              'WAJIB mengisi jawaban di Aplikasi Ujian DAN menyalinnya di kertas LJK.',
+                              'Waktu pengerjaan soal 90 menit. Batas minimal pengerjaan 60 menit (sebelum 60 menit tidak dapat keluar mapel).',
+                              'Setelah selesai, temui pengawas/proktor untuk meminta akses keluar dari aplikasi ujian.',
+                              'Hanya Pengawas / Proktor yang dapat memberikan akses keluar dari aplikasi ujian.',
+                              'Setelah selesai, kumpulkan kembali kertas LJK kepada pengawas ruangan.',
+                              'Peserta dilarang keluar ruangan sebelum Pengawas memberikan izin meninggalkan ruangan.',
+                            ].map((rule, idx) => (
+                              <div
+                                key={idx}
+                                className={`p-3.5 rounded-xl border flex items-start gap-3 text-xs sm:text-sm font-medium ${
+                                  idx === 3 || idx === 4
+                                    ? 'bg-amber-50 border-amber-300 text-slate-900 font-bold'
+                                    : 'bg-white border-slate-200 text-slate-700'
+                                }`}
+                              >
+                                <span className={`w-6 h-6 rounded-lg font-black text-xs flex items-center justify-center shrink-0 ${
+                                  idx === 3 || idx === 4 ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'
+                                }`}>
+                                  {idx + 1}
+                                </span>
+                                <span className="leading-relaxed">{rule}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    /* SLIDE SLIDER VIEW FOR ALL 7 PANDUAN PDF PAGES */
+                    <div className="space-y-4">
+                      {/* Active Slide Metadata Bar */}
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-slate-900 text-white rounded-2xl border border-slate-800">
+                        <div className="space-y-1 min-w-0">
+                          <span className="bg-emerald-500 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            {sasPanduanSlides[sasPanduanSlideIdx].pageLabel}
+                          </span>
+                          <h4 className="text-base sm:text-lg font-black text-white leading-snug">
+                            {sasPanduanSlides[sasPanduanSlideIdx].title}
+                          </h4>
+                          <p className="text-xs text-slate-300 font-medium">
+                            {sasPanduanSlides[sasPanduanSlideIdx].subtitle}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleZoom(
+                                sasPanduanSlides[sasPanduanSlideIdx].imageUrl,
+                                `${sasPanduanSlides[sasPanduanSlideIdx].pageLabel} • ${sasPanduanSlides[sasPanduanSlideIdx].title}`,
+                                sasPanduanGalleryItems,
+                                sasPanduanSlideIdx
+                              )
+                            }
+                            className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
+                          >
+                            <ZoomIn className="w-3.5 h-3.5" />
+                            <span>Zoom Penuh</span>
+                          </button>
+                          <a
+                            href={sasPanduanSlides[sasPanduanSlideIdx].imageUrl}
+                            download={sasPanduanSlides[sasPanduanSlideIdx].downloadName}
+                            className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 touch-manipulation"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Unduh Slide</span>
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Mobile Select & Slide Strip */}
+                      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                        {sasPanduanSlides.map((slide, idx) => (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            onClick={() => {
+                              setSasPanduanSlideIdx(idx);
+                              setSasPanduanZoom(1);
+                            }}
+                            className={`px-3 py-2 rounded-xl border text-left transition-all shrink-0 cursor-pointer touch-manipulation ${
+                              sasPanduanSlideIdx === idx
+                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-300'
+                            }`}
+                          >
+                            <div className="text-[10px] font-black uppercase opacity-85">{slide.pageLabel}</div>
+                            <div className="text-xs font-black whitespace-nowrap">{slide.shortLabel}</div>
+                          </button>
+                        ))}
+                      </div>
+
+                      {/* Inline Zoom Controls */}
+                      <div className="flex flex-wrap items-center justify-between text-xs bg-slate-100 p-2.5 rounded-xl border border-slate-200 text-slate-700 gap-2">
+                        <div className="flex items-center gap-1.5 font-bold">
+                          <span className="text-slate-500">Kontrol Zoom:</span>
+                          <button
+                            type="button"
+                            onClick={() => setSasPanduanZoom((prev) => Math.max(0.8, Number((prev - 0.25).toFixed(2))))}
+                            className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black cursor-pointer active:scale-95 touch-manipulation"
+                          >
+                            - Zoom
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSasPanduanZoom(1)}
+                            className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black cursor-pointer active:scale-95 touch-manipulation"
+                          >
+                            {Math.round(sasPanduanZoom * 100)}% (Reset)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSasPanduanZoom((prev) => Math.min(2.5, Number((prev + 0.25).toFixed(2))))}
+                            className="px-2.5 py-1.5 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg text-xs font-black cursor-pointer active:scale-95 touch-manipulation"
+                          >
+                            + Zoom
+                          </button>
+                        </div>
+                        <span className="text-[11px] text-slate-500 font-medium">
+                          💡 Ketuk 2x gambar untuk zoom atau geser slide kiri/kanan
+                        </span>
+                      </div>
+
+                      {/* Interactive Slide Stage */}
+                      <div
+                        className="relative bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-800 select-none"
+                        onDoubleClick={() => setSasPanduanZoom((prev) => (prev === 1 ? 1.8 : 1))}
+                      >
+                        <div className="min-h-[240px] sm:min-h-[380px] max-h-[80vh] overflow-auto flex items-center justify-center p-2 sm:p-4 bg-slate-900/95">
+                          <img
+                            src={sasPanduanSlides[sasPanduanSlideIdx].imageUrl}
+                            alt={sasPanduanSlides[sasPanduanSlideIdx].title}
+                            style={{ transform: `scale(${sasPanduanZoom})`, transformOrigin: 'top center' }}
+                            className="w-full max-w-4xl h-auto object-contain transition-transform duration-200 shadow-2xl rounded-xl bg-white"
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSasPanduanSlideIdx((prev) => (prev === 0 ? sasPanduanSlides.length - 1 : prev - 1));
+                            setSasPanduanZoom(1);
+                          }}
+                          className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-emerald-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/15"
+                          aria-label="Slide Panduan Sebelumnya"
+                        >
+                          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSasPanduanSlideIdx((prev) => (prev === sasPanduanSlides.length - 1 ? 0 : prev + 1));
+                            setSasPanduanZoom(1);
+                          }}
+                          className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 bg-slate-950/85 hover:bg-emerald-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer touch-manipulation border border-white/15"
+                          aria-label="Slide Panduan Selanjutnya"
+                        >
+                          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* TAB 1: OFFICIAL ATTACHED IMAGES (2 PAGES) */}
               {sasActiveTab === 'dokumen' && (
@@ -1444,7 +1407,17 @@ const News: React.FC = () => {
           </article>
 
           {/* =========================================================================
-              FEATURED SECTION 2: AKSES KATALOG BUKU KEMENDIKDASMEN RI
+              FEATURED SECTION 2: UJIAN KELAS INDUSTRI TIKTOK SHOP BY TOKOPEDIA (4 DESEMBER 2026)
+             ========================================================================= */}
+          <WsaTiktokSection
+            wsaActiveTab={wsaActiveTab}
+            setWsaActiveTab={setWsaActiveTab}
+            handleZoom={handleZoom}
+            handlePrintImage={handlePrintImage}
+          />
+
+          {/* =========================================================================
+              FEATURED SECTION 3: AKSES KATALOG BUKU KEMENDIKDASMEN RI
              ========================================================================= */}
           <article id="katalog-buku" className="bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border border-teal-200/80 scroll-mt-24">
             {/* Header Banner with High-Contrast Emerald & Teal Theme */}
