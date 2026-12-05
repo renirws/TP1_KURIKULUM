@@ -144,13 +144,16 @@ export const SAS_CLASSES = [
   'XII-TL-1',
 ] as const;
 
+export const SAS_JADWAL_HAL1_PDF_URL =
+  '/assets/aistudio/matpel_0d6f9a44.pdf';
+
 export const sasAttachments: SasAttachmentSlide[] = [
   {
     id: 'sas-hal-1',
     pageLabel: 'Halaman 1 dari 2',
     title: 'Jadwal Pengawas & Mata Pelajaran SAS Ganjil Kls X – XII (7 – 11 Des 2026)',
-    subtitle: 'Jadwal Harian Senin 07/12/2026 s.d. Jumat 11/12/2026 • 13 Kelas • Jam 1–4',
-    imageUrl: '/assets/aistudio/matpel_page-0001_641a51aa.jpg',
+    subtitle: 'Jadwal Harian Senin 07/12/2026 s.d. Jumat 11/12/2026 • 13 Kelas (X–XII) • Jam 1–4 Lengkap',
+    imageUrl: '/sas-panduan/jadwal-sas-hal-1.jpg',
     downloadName: 'JADWAL_SAS_GANJIL_2026_2027_HAL_1_SMK_TANJUNG_PRIOK_1.jpg',
   },
   {

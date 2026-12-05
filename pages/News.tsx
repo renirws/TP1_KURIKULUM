@@ -38,6 +38,7 @@ import {
   SAS_CLASSES,
   SAS_PANDUAN_PDF_URL,
   SAS_ANDROID_APK_DRIVE_URL,
+  SAS_JADWAL_HAL1_PDF_URL,
   sasAttachments,
   sasPanduanSlides,
   sasDaySchedules,
@@ -191,6 +192,15 @@ const News: React.FC = () => {
       sasPanduanSlides.map((s: SasPanduanSlide) => ({
         imageUrl: s.imageUrl,
         title: `${s.pageLabel} • ${s.title}`,
+      })),
+    []
+  );
+
+  const sasAttachmentGalleryItems = useMemo(
+    () =>
+      sasAttachments.map((item) => ({
+        imageUrl: item.imageUrl,
+        title: `${item.pageLabel} • ${item.title}`,
       })),
     []
   );
@@ -401,7 +411,12 @@ const News: React.FC = () => {
                     onClick={() => {
                       setSasActiveTab('dokumen');
                       setSasSelectedSlide(0);
-                      handleZoom(sasAttachments[0].imageUrl);
+                      handleZoom(
+                        sasAttachments[0].imageUrl,
+                        `${sasAttachments[0].pageLabel} • ${sasAttachments[0].title}`,
+                        sasAttachmentGalleryItems,
+                        0
+                      );
                     }}
                     className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-black px-4 sm:px-5 py-3 rounded-2xl text-xs md:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 cursor-pointer touch-manipulation"
                   >
@@ -1090,7 +1105,14 @@ const News: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
-                        onClick={() => handleZoom(sasAttachments[sasSelectedSlide].imageUrl)}
+                        onClick={() =>
+                          handleZoom(
+                            sasAttachments[sasSelectedSlide].imageUrl,
+                            `${sasAttachments[sasSelectedSlide].pageLabel} • ${sasAttachments[sasSelectedSlide].title}`,
+                            sasAttachmentGalleryItems,
+                            sasSelectedSlide
+                          )
+                        }
                         className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md transition active:scale-95 cursor-pointer touch-manipulation"
                       >
                         <ZoomIn className="w-3.5 h-3.5" />
@@ -1114,6 +1136,17 @@ const News: React.FC = () => {
                         <Download className="w-3.5 h-3.5" />
                         <span>Unduh</span>
                       </a>
+
+                      {sasSelectedSlide === 0 && (
+                        <a
+                          href={SAS_JADWAL_HAL1_PDF_URL}
+                          download="JADWAL-SAS-GANJIL-2026-2027-HAL-1-SMK-TANJUNG-PRIOK-1.pdf"
+                          className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition active:scale-95 cursor-pointer touch-manipulation"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>PDF Hal. 1</span>
+                        </a>
+                      )}
                     </div>
                   </div>
 
