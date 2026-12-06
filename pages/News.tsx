@@ -214,7 +214,7 @@ const News: React.FC = () => {
         "name": "Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027 & Panduan Ujian Online",
         "description": "Informasi, panduan ujian berbasis aplikasi (SMK TP1 Exambrowser Android & SafeExamBrowser iOS), tata tertib 90 menit + LJK, serta jadwal resmi pelaksanaan Sumatif Akhir Semester (SAS) Ganjil TA 2026/2027 SMK Tanjung Priok 1 tanggal 7 s.d 11 Desember 2026 untuk Kelas X, XI, dan XII.",
         "startDate": "2026-12-07T07:00:00+07:00",
-        "endDate": "2026-12-11T11:30:00+07:00",
+        "endDate": "2026-12-11T12:00:00+07:00",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {

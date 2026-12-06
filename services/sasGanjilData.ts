@@ -145,7 +145,7 @@ export const SAS_CLASSES = [
 ] as const;
 
 export const SAS_JADWAL_HAL1_PDF_URL =
-  '/assets/aistudio/matpel_0d6f9a44.pdf';
+  '/assets/aistudio/matpel_3a3f678b.pdf';
 
 export const sasAttachments: SasAttachmentSlide[] = [
   {
@@ -153,7 +153,7 @@ export const sasAttachments: SasAttachmentSlide[] = [
     pageLabel: 'Halaman 1 dari 2',
     title: 'Jadwal Pengawas & Mata Pelajaran SAS Ganjil Kls X – XII (7 – 11 Des 2026)',
     subtitle: 'Jadwal Harian Senin 07/12/2026 s.d. Jumat 11/12/2026 • 13 Kelas (X–XII) • Jam 1–4 Lengkap',
-    imageUrl: '/sas-panduan/jadwal-sas-hal-1.jpg',
+    imageUrl: '/sas-panduan/jadwal-sas-hal-1-rev.jpg',
     downloadName: 'JADWAL_SAS_GANJIL_2026_2027_HAL_1_SMK_TANJUNG_PRIOK_1.jpg',
   },
   {
@@ -298,7 +298,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 2,
-        waktu: '08:40 - 10:00',
+        waktu: '08:30 - 10:00',
         entries: buildEntries(
           ['03', '03', '03', '03', '03', '10', '10', '10', '10', '15', '15', '15', '15'],
           ['03', '13', '01', '07', '22', '16', '04', '12', '20', '09', '11', '18', '10']
@@ -331,7 +331,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 2,
-        waktu: '08:40 - 10:00',
+        waktu: '08:30 - 10:00',
         entries: buildEntries(
           ['06', '06', '06', '06', '06', '13', '13', '13', '13', '24', '24', '24', '24'],
           ['14', '22', '17', '05', '21', '07', '18', '08', '09', '10', '11', '12', '20']
@@ -372,7 +372,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 3,
-        waktu: '10:15 - 11:30',
+        waktu: '10:30 - 12:00',
         entries: buildEntries(
           ['19', '19', '19', '19', '19', '73', '73', '73', '73', '76', '76', '76', '76'],
           ['03', '13', '14', '19', '20', '22', '18', '16', '10', '17', '07', '09', '04']
@@ -405,7 +405,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 3,
-        waktu: '10:15 - 11:30',
+        waktu: '10:30 - 12:00',
         entries: buildEntries(
           ['77', '77', '77', '77', '77', '67', '49', '68', '69', '-', '-', '-', '-'],
           ['08', '02', '21', '11', '12', '04', '19', '01', '16', '-', '-', '-', '-']
@@ -430,7 +430,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 2,
-        waktu: '08:40 - 10:00',
+        waktu: '08:30 - 10:00',
         entries: buildEntries(
           ['-', '48', '-', '-', '-', '-', '51', '-', '-', '-', '-', '-', '-'],
           ['-', '13', '-', '-', '-', '-', '01', '-', '-', '-', '-', '-', '-']
@@ -438,7 +438,7 @@ export const sasDaySchedules: SasDaySchedule[] = [
       },
       {
         jam: 3,
-        waktu: '10:15 - 11:30',
+        waktu: '10:30 - 12:00',
         entries: buildEntries(
           ['-', '46', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
           ['-', '13', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-']
