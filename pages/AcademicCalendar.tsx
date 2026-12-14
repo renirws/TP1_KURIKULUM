@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Calendar as CalendarIcon, 
@@ -54,6 +54,7 @@ const AcademicCalendar: React.FC = () => {
   const [lightboxImage, setLightboxImage] = useState<{ url: string; title: string } | null>(null);
   const [copiedInventarisLink, setCopiedInventarisLink] = useState<boolean>(false);
   const [copiedLegerLink, setCopiedLegerLink] = useState<boolean>(false);
+  const [copiedRapotLink, setCopiedRapotLink] = useState<boolean>(false);
 
   const teacherDriveLink = "https://drive.google.com/drive/folders/1HxQQYr6xHylifV_ry07JH1vM3Bw2m5Bk?usp=drive_link";
   const usPrakLink = "https://s.id/UsPrak25-26";
@@ -61,22 +62,89 @@ const AcademicCalendar: React.FC = () => {
   const uploadSoalSasLink = "https://s.id/UploadSoalSASGanjil2026";
   const inventarisKelasBinaanLink = "https://forms.gle/UfMpkapzdybaTwqR8";
   const legerKelasLink = "https://forms.gle/PDwCM8MjNYzbV2v88";
+  const uploadFormatRapotLink = "https://kurikulum.smktanjungpriok1.sch.id/";
+
+  const copyTextSafely = (text: string, onSuccess: () => void) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch {
+          // Ignore clipboard errors on restricted WebViews
+        }
+        document.body.removeChild(textarea);
+      });
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch {
+        // Ignore clipboard errors on restricted WebViews
+      }
+      document.body.removeChild(textarea);
+    }
+  };
 
   const handleCopyInventarisLink = () => {
-    navigator.clipboard.writeText(inventarisKelasBinaanLink).then(() => {
+    copyTextSafely(inventarisKelasBinaanLink, () => {
       setCopiedInventarisLink(true);
       setTimeout(() => setCopiedInventarisLink(false), 2500);
     });
   };
 
   const handleCopyLegerLink = () => {
-    navigator.clipboard.writeText(legerKelasLink).then(() => {
+    copyTextSafely(legerKelasLink, () => {
       setCopiedLegerLink(true);
       setTimeout(() => setCopiedLegerLink(false), 2500);
     });
   };
+
+  const handleCopyRapotLink = () => {
+    copyTextSafely(uploadFormatRapotLink, () => {
+      setCopiedRapotLink(true);
+      setTimeout(() => setCopiedRapotLink(false), 2500);
+    });
+  };
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+      }
+    };
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+    return () => window.removeEventListener('hashchange', scrollToHash);
+  }, []);
   
   const downloadableFiles = [
+    { 
+      name: 'Unggah Format Nilai Rapot TA 2026/2027', 
+      type: 'Portal Kurikulum (kurikulum.smktanjungpriok1.sch.id)', 
+      size: 'TA 2026/2027', 
+      icon: <FileSpreadsheet className="w-6 h-6 text-emerald-600" />,
+      url: 'https://kurikulum.smktanjungpriok1.sch.id/',
+      isExternalPortal: true
+    },
     { 
       name: 'Formulir Unggah Soal SAS Ganjil TA 2026/2027', 
       type: 'Tautan Google Form (s.id)', 
@@ -348,9 +416,9 @@ const AcademicCalendar: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen pb-24 overflow-x-hidden">
       <SEO 
-        title="Unggah & Unduh Berkas Akademik, Leger Kelas & Inventaris | SMK TANJUNG PRIOK 1"
-        description="Portal Unggah & Unduh Berkas resmi SMK Tanjung Priok 1 Jakarta Utara: Unggah Leger Kelas, Form Inventaris Kelas Binaan Wali Kelas, Unggah Soal SAS Ganjil TA 2026/2027, Formulir Dispensasi Siswa, Data USPrak, dan Kalender Pendidikan 2026/2027 yang cepat dan kompatibel di smartphone."
-        keywords="Unggah Leger Kelas, Leger Nilai SMK Tanjung Priok 1, Form Inventaris Kelas Binaan, Unggah Berkas SMK Tanjung Priok 1, Upload Soal SAS Ganjil 2026, Kalender Pendidikan SMK Tanjung Priok 1, Portal Guru Mobile"
+        title="Unggah Format Nilai Rapot TA 2026/2027, Leger & Unduh Berkas | SMK TANJUNG PRIOK 1"
+        description="Portal Unggah & Unduh Berkas resmi SMK Tanjung Priok 1 Jakarta Utara: Unggah Format Nilai Rapot TA 2026/2027 (kurikulum.smktanjungpriok1.sch.id), Unggah Leger Kelas, Form Inventaris Kelas Binaan, Unggah Soal SAS Ganjil TA 2026/2027, Formulir Dispensasi Siswa, dan Kalender Pendidikan 2026/2027 yang cepat dan kompatibel di smartphone."
+        keywords="Unggah Format Nilai Rapot TA 2026/2027, kurikulum.smktanjungpriok1.sch.id, Unggah Leger Kelas, Nilai Rapor SMK Tanjung Priok 1, Form Inventaris Kelas Binaan, Unggah Berkas SMK Tanjung Priok 1, Upload Soal SAS Ganjil 2026, Kalender Pendidikan SMK Tanjung Priok 1, Portal Guru Mobile"
         canonical="https://tp1kurikulum.my.id/berkas"
       />
       {/* Dynamic SEO JSON-LD Structured Data */}
@@ -426,6 +494,30 @@ const AcademicCalendar: React.FC = () => {
               <Check className="w-4 h-4 text-emerald-400" />
               <span>Terakreditasi A Unggul</span>
             </div>
+          </div>
+
+          {/* Mobile-Friendly Quick Jump & Direct Upload Rapot CTA */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+            <a
+              href={uploadFormatRapotLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black px-6 py-3.5 rounded-2xl text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 transition-all active:scale-[0.98] touch-manipulation"
+            >
+              <Upload className="w-4 h-4 shrink-0" />
+              <span>Unggah Format Nilai Rapot TA 2026/2027</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('unggah-berkas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-5 py-3.5 rounded-2xl text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all active:scale-[0.98] cursor-pointer touch-manipulation"
+            >
+              <Download className="w-4 h-4 text-blue-300 shrink-0" />
+              <span>Lihat Pusat Unduh &amp; Unggah</span>
+            </button>
           </div>
         </div>
       </div>
@@ -803,10 +895,14 @@ const AcademicCalendar: React.FC = () => {
                     href={file.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 sm:p-3.5 bg-slate-50 rounded-2xl text-indigo-600 hover:bg-indigo-900 hover:text-white transition shadow-sm shrink-0 touch-manipulation"
-                    aria-label={`Unduh ${file.name}`}
+                    className={`p-3 sm:p-3.5 rounded-2xl transition shadow-sm shrink-0 touch-manipulation ${
+                      file.isExternalPortal
+                        ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white'
+                        : 'bg-slate-50 text-indigo-600 hover:bg-indigo-900 hover:text-white'
+                    }`}
+                    aria-label={file.isExternalPortal ? `Buka ${file.name}` : `Unduh ${file.name}`}
                   >
-                    <Download className="w-5 h-5" />
+                    {file.isExternalPortal ? <ExternalLink className="w-5 h-5" /> : <Download className="w-5 h-5" />}
                   </a>
                 </div>
               ))}
@@ -839,13 +935,68 @@ const AcademicCalendar: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xl font-black">Pengiriman Berkas, Soal Ujian, Leger, Inventaris & Perizinan</h4>
+                  <h4 className="text-xl font-black">Pengiriman Berkas, Format Nilai Rapot, Soal Ujian, Leger, Inventaris &amp; Perizinan</h4>
                   <p className="text-indigo-200/80 font-medium text-xs leading-relaxed">
-                    Unggah naskah soal SAS Ganjil TA 2026/2027, unggah leger kelas, isi formulir inventaris kelas binaan wali kelas, dokumen perizinan siswa, atau laporan guru ke server sekolah langsung dari HP maupun laptop.
+                    Unggah format nilai rapot TA 2026/2027, naskah soal SAS Ganjil TA 2026/2027, unggah leger kelas, isi formulir inventaris kelas binaan wali kelas, dokumen perizinan siswa, atau laporan guru ke server sekolah langsung dari HP maupun laptop.
                   </p>
                 </div>
 
                 <div className="flex flex-col space-y-3.5 pt-2">
+                  {/* Featured Card: Unggah Format Nilai Rapot TA 2026/2027 */}
+                  <div id="unggah-format-nilai-rapot" className="scroll-mt-24 bg-gradient-to-r from-emerald-600/95 via-teal-600/95 to-cyan-700/95 rounded-2xl p-4 sm:p-5 border border-emerald-300/40 shadow-xl space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start space-x-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 mt-0.5 shadow-inner">
+                          <FileSpreadsheet className="w-5 h-5 text-emerald-100" />
+                        </div>
+                        <div className="text-left min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="bg-white/25 text-white text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider">Terbaru</span>
+                            <span className="text-[10px] text-emerald-100 font-bold uppercase tracking-wider">TA 2026/2027</span>
+                            <span className="text-[10px] text-teal-100/90 font-semibold break-all">kurikulum.smktanjungpriok1.sch.id</span>
+                          </div>
+                          <h5 className="text-sm sm:text-base font-black text-white leading-tight mt-1">
+                            UNGGAH FORMAT NILAI RAPOT TA 2026/2027
+                          </h5>
+                          <p className="text-[11px] sm:text-xs text-emerald-50/90 font-medium leading-relaxed mt-1">
+                            Portal resmi pengumpulan dan unggah format nilai rapot TA 2026/2027 bagi Bapak/Ibu Guru &amp; Wali Kelas. Stabil, ringan, dan nyaman diakses langsung dari smartphone.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                      <a
+                        href={uploadFormatRapotLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 bg-white hover:bg-emerald-50 text-slate-900 font-black py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow-md border-b-4 border-emerald-200 flex items-center justify-center space-x-2 touch-manipulation"
+                      >
+                        <Upload className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>UNGGAH FORMAT NILAI RAPOT</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyRapotLink}
+                        className="sm:w-auto bg-slate-900/60 hover:bg-slate-900/80 text-white font-bold py-3.5 px-4 rounded-xl text-xs transition-all active:scale-[0.98] border border-white/20 flex items-center justify-center space-x-1.5 cursor-pointer touch-manipulation"
+                        title="Salin tautan Unggah Format Nilai Rapot TA 2026/2027"
+                      >
+                        {copiedRapotLink ? (
+                          <>
+                            <Check className="w-4 h-4 text-emerald-300 shrink-0" />
+                            <span className="text-emerald-200">Tersalin!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-4 h-4 text-emerald-200 shrink-0" />
+                            <span>Salin Link</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
                   {/* Primary Highlighted Button for Upload Soal SAS Ganjil 26-27 */}
                   <a 
                     href={uploadSoalSasLink}
